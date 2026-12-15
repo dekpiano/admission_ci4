@@ -85,6 +85,7 @@
                             <th style="min-width: 140px;">รอบการรับสมัคร</th>
                             <th style="min-width: 200px;" class="text-center">ช่วงเวลารับสมัคร</th>
                             <th style="width: 110px;" class="text-center">วันสอบ</th>
+                            <th style="width: 135px;" class="text-center">ประกาศรายชื่อผู้มีสิทธิ์สอบ</th>
                             <th style="width: 110px;" class="text-center">วันประกาศผล</th>
                             <th style="width: 110px;" class="text-center">วันรายงานตัว</th>
                             <th style="width: 90px;" class="text-center">จัดการ</th>
@@ -184,6 +185,10 @@
                             <input type="text" class="form-control rounded-3 thai-datepicker" name="schedule_announce" placeholder="เลือกวันประกาศผล">
                         </div>
                         <div class="col-md-4">
+                            <label class="form-label fw-bold text-dark">วันประกาศรายชื่อผู้มีสิทธิ์สอบ</label>
+                            <input type="text" class="form-control rounded-3 thai-datepicker" name="schedule_eligible_announce" placeholder="เลือกวันประกาศรายชื่อ">
+                        </div>
+                        <div class="col-md-4">
                             <label class="form-label fw-bold text-dark">วันรายงานตัว</label>
                             <input type="text" class="form-control rounded-3 thai-datepicker" name="schedule_report" placeholder="เลือกวันรายงานตัว">
                         </div>
@@ -276,6 +281,10 @@
                             <input type="text" class="form-control rounded-3 thai-datepicker" name="schedule_announce" id="editScheduleAnnounce">
                         </div>
                         <div class="col-md-4">
+                            <label class="form-label fw-bold text-dark">วันประกาศรายชื่อผู้มีสิทธิ์สอบ</label>
+                            <input type="text" class="form-control rounded-3 thai-datepicker" name="schedule_eligible_announce" id="editScheduleEligibleAnnounce">
+                        </div>
+                        <div class="col-md-4">
                             <label class="form-label fw-bold text-dark">วันรายงานตัว</label>
                             <input type="text" class="form-control rounded-3 thai-datepicker" name="schedule_report" id="editScheduleReport">
                         </div>
@@ -354,6 +363,10 @@
             altInput: true,
             altFormat: "j F Y H:i น.",
             formatDate: function(date, format, locale) {
+                // Keep the named input value ISO/Gregorian; Thai BE is for display only.
+                if (format.indexOf("Y-m-d") === 0) {
+                    return flatpickr.formatDate(date, format, locale);
+                }
                 const thaiMonths = (locale && locale.months) ? locale.months.longhand : [
                     "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
                     "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"
@@ -389,6 +402,10 @@
             altInput: true,
             altFormat: "j F Y",
             formatDate: function(date, format, locale) {
+                // The submitted value must remain an ISO Gregorian date.
+                if (format.indexOf("Y-m-d") === 0) {
+                    return flatpickr.formatDate(date, format, locale);
+                }
                 const thaiMonths = (locale && locale.months) ? locale.months.longhand : [
                     "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
                     "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"
@@ -497,6 +514,7 @@
                         </div>
                     </td>
                     <td class="text-center"><span class="small fw-semibold text-secondary">${schedule.schedule_exam ? formatDate(schedule.schedule_exam) : '-'}</span></td>
+                    <td class="text-center"><span class="small fw-semibold text-secondary">${schedule.schedule_eligible_announce ? formatDate(schedule.schedule_eligible_announce) : '-'}</span></td>
                     <td class="text-center"><span class="small fw-semibold text-secondary">${schedule.schedule_announce ? formatDate(schedule.schedule_announce) : '-'}</span></td>
                     <td class="text-center"><span class="small fw-semibold text-secondary">${schedule.schedule_report ? formatDate(schedule.schedule_report) : '-'}</span></td>
                     <td class="text-center">
@@ -599,6 +617,7 @@
         setPickerValue('#editScheduleRecruitStart', schedule.schedule_recruit_start);
         setPickerValue('#editScheduleRecruitEnd', schedule.schedule_recruit_end);
         setPickerValue('#editScheduleExam', schedule.schedule_exam);
+        setPickerValue('#editScheduleEligibleAnnounce', schedule.schedule_eligible_announce);
         setPickerValue('#editScheduleAnnounce', schedule.schedule_announce);
         setPickerValue('#editScheduleReport', schedule.schedule_report);
 

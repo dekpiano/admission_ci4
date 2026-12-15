@@ -64,6 +64,12 @@ abstract class BaseController extends Controller
      */
     protected function sendTelegramMessage($message, $chatId = null, $botToken = null)
     {
+        // Never send external notifications from local/development environments.
+        if (ENVIRONMENT !== 'production') {
+            log_message('debug', 'Telegram notification skipped outside production.');
+            return ['success' => false, 'message' => 'External notifications are disabled outside production'];
+        }
+
         try {
             $db = \Config\Database::connect();
             $config = $db->table('tb_telegram_config')->where('telegram_id', 1)->get()->getRow();
@@ -127,6 +133,11 @@ abstract class BaseController extends Controller
      */
     protected function sendTelegramApplicantNotification($applicantData, $year)
     {
+        if (ENVIRONMENT !== 'production') {
+            log_message('debug', 'Telegram applicant notification skipped outside production.');
+            return;
+        }
+
         try {
             $db = \Config\Database::connect();
             $config = $db->table('tb_telegram_config')->where('telegram_id', 1)->get()->getRow();
@@ -173,9 +184,8 @@ abstract class BaseController extends Controller
      */
     protected function sendLineBroadcast($message, $channelAccessToken = null)
     {
-        // Don't send if running on localhost
-        if (isset($_SERVER['HTTP_HOST']) && in_array($_SERVER['HTTP_HOST'], ['localhost', '127.0.0.1'])) {
-            log_message('debug', 'LINE Broadcast skipped (localhost)');
+        if (ENVIRONMENT !== 'production') {
+            log_message('debug', 'LINE Broadcast skipped outside production.');
             return false;
         }
 
@@ -252,9 +262,8 @@ abstract class BaseController extends Controller
             'push' => []
         ];
 
-        // Don't send if running on localhost
-        if (isset($_SERVER['HTTP_HOST']) && in_array($_SERVER['HTTP_HOST'], ['localhost', '127.0.0.1'])) {
-            log_message('debug', 'LINE All skipped (localhost)');
+        if (ENVIRONMENT !== 'production') {
+            log_message('debug', 'LINE notifications skipped outside production.');
             return $results;
         }
 
@@ -285,6 +294,11 @@ abstract class BaseController extends Controller
      */
     protected function sendLinePushToAdmins($message, $eventType = 'new_applicant')
     {
+        if (ENVIRONMENT !== 'production') {
+            log_message('debug', 'LINE Push skipped outside production.');
+            return ['status' => 'skipped', 'message' => 'External notifications are disabled outside production'];
+        }
+
         // ดึงรายการ Admin ที่ลงทะเบียนและเปิดรับแจ้งเตือน
         $adminUserIds = $this->getLineAdminUserIds($eventType);
 
@@ -305,6 +319,11 @@ abstract class BaseController extends Controller
      */
     protected function sendLineMulticast($userIds, $message)
     {
+        if (ENVIRONMENT !== 'production') {
+            log_message('debug', 'LINE Multicast skipped outside production.');
+            return ['status' => 'skipped', 'message' => 'External notifications are disabled outside production'];
+        }
+
         $token = getenv('LINE_CHANNEL_ACCESS_TOKEN') ?: 'J5jOTH9S0h8Kye0s6SIoPWv+fLT0J4+K7ozXYM7xV7yZRjGt/ggNhJPck/fddEIj0S5D/P5FJvWYD8cFP4wPPoi3DpvGwbxVeecGrRQpx4dbE/VBaIqXAPnR7Ix7/qDYhO006+qD9qpWu64Y31FN+gdB04t89/1O/w1cDnyilFU=';
 
         if (empty($token)) {
@@ -412,6 +431,11 @@ abstract class BaseController extends Controller
      */
     protected function sendLinePush($userId, $message)
     {
+        if (ENVIRONMENT !== 'production') {
+            log_message('debug', 'LINE Push skipped outside production.');
+            return ['status' => 'skipped', 'message' => 'External notifications are disabled outside production'];
+        }
+
         $token = getenv('LINE_CHANNEL_ACCESS_TOKEN') ?: 'J5jOTH9S0h8Kye0s6SIoPWv+fLT0J4+K7ozXYM7xV7yZRjGt/ggNhJPck/fddEIj0S5D/P5FJvWYD8cFP4wPPoi3DpvGwbxVeecGrRQpx4dbE/VBaIqXAPnR7Ix7/qDYhO006+qD9qpWu64Y31FN+gdB04t89/1O/w1cDnyilFU=';
 
         if (empty($token)) {

@@ -37,7 +37,30 @@ class UserControlNewAdmission extends BaseController
         $data['openLevels'] = $this->getOpenLevels();
 
         $data['schedules'] = $this->admissionModel->getAdmissionSchedule($data['checkYear']->openyear_year);
-        $data['stats'] = $this->admissionModel->getAdmissionStats($data['checkYear']->openyear_year);
+        $admissionStats = $this->admissionModel->getAdmissionStats($data['checkYear']->openyear_year);
+        $stats = [
+            'total' => $admissionStats['grand_total'] ?? 0,
+            'pass' => 0,
+            'm1' => 0,
+            'm4' => 0,
+        ];
+
+        foreach ($admissionStats['total_by_level'] ?? [] as $levelStats) {
+            if ((int) $levelStats->recruit_regLevel === 1) {
+                $stats['m1'] = (int) $levelStats->total;
+            } elseif ((int) $levelStats->recruit_regLevel === 4) {
+                $stats['m4'] = (int) $levelStats->total;
+            }
+        }
+
+        foreach ($admissionStats['total_by_status'] ?? [] as $statusStats) {
+            if ($statusStats->recruit_status === 'ผ่านการตรวจสอบ') {
+                $stats['pass'] = (int) $statusStats->total;
+                break;
+            }
+        }
+
+        $data['stats'] = (object) $stats;
         $data['contact_info'] = $this->getContactInfo();
 
         return view('User/UserHome', $data);

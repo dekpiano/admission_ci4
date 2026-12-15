@@ -27,21 +27,20 @@
     .content-wrapper > .container-p-y {
         max-width: 100% !important;
         width: 100% !important;
-        padding-left: 2rem !important;
-        padding-right: 2rem !important;
+        --home-gutter: 2rem;
+        padding-left: var(--home-gutter) !important;
+        padding-right: var(--home-gutter) !important;
         padding-top: 1.25rem !important;
     }
 
     @media (min-width: 1400px) {
         .container-xxl.container-p-y,
         .content-wrapper > .container-p-y {
-            padding-left: 2.5rem !important;
-            padding-right: 2.5rem !important;
+            --home-gutter: 2.5rem;
         }
 
         .hero-banner {
-            padding: 3.5rem 4rem !important;
-            border-radius: 36px !important;
+            padding: 2rem 2.25rem !important;
         }
 
         .action-card {
@@ -58,8 +57,7 @@
 
     @media (min-width: 992px) and (max-width: 1399px) {
         .hero-banner {
-            padding: 2.8rem 3rem !important;
-            border-radius: 30px !important;
+            padding: 1.75rem 1.5rem !important;
         }
 
         .action-card {
@@ -77,8 +75,7 @@
     @media (max-width: 992px) {
         .container-xxl.container-p-y,
         .content-wrapper > .container-p-y {
-            padding-left: 1rem !important;
-            padding-right: 1rem !important;
+            --home-gutter: 1rem;
         }
     }
 
@@ -90,60 +87,81 @@
             padding-top: 4px !important;
             padding-bottom: 6px !important;
         }
+
     }
 
     /* ============================================================
-       HERO SECTION (EXPANSIVE & LUXURIOUS)
+       ENROLLMENT FIRST HERO
        ============================================================ */
     .hero-banner {
-        background: linear-gradient(135deg, #ff6b8b 0%, #e04869 45%, #56ccf2 100%);
-        border-radius: 28px;
-        padding: 2.4rem 1.8rem;
-        color: white;
         position: relative;
+        isolation: isolate;
         overflow: hidden;
-        margin-bottom: 2rem;
-        box-shadow: 0 20px 45px -10px rgba(255, 107, 139, 0.4), 0 10px 25px -5px rgba(86, 204, 242, 0.25);
+        width: 100%;
+        max-width: 1160px;
+        margin: 0 auto 1.5rem;
+        padding: clamp(1.25rem, 4vw, 2.25rem);
+        color: #0f172a;
+        text-align: center;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-top: 4px solid transparent;
+        border-image: linear-gradient(90deg, #ff6b8b 0%, #56ccf2 100%) 1;
+        border-radius: 22px;
+        box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
     }
 
     .hero-banner::before {
-        content: '';
+        content: "";
         position: absolute;
-        top: -50%;
-        right: -20%;
-        width: 550px;
-        height: 550px;
-        background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 70%);
-        border-radius: 50%;
-        pointer-events: none;
+        inset: 0;
+        z-index: -2;
+        background: radial-gradient(ellipse 42% 65% at 0 0, #ff6b8b24, transparent),
+                    radial-gradient(ellipse 45% 70% at 100% 100%, #56ccf22b, transparent);
     }
 
-    .hero-banner::after {
-        content: '';
+    .admission-art {
         position: absolute;
-        bottom: -40%;
-        left: -15%;
-        width: 450px;
-        height: 450px;
-        background: radial-gradient(circle, rgba(255, 255, 255, 0.18) 0%, rgba(255, 255, 255, 0) 70%);
-        border-radius: 50%;
+        z-index: -1;
         pointer-events: none;
+        width: min(22%, 245px);
+        fill: none;
+        stroke: #299acc;
+        stroke-width: 2.6;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        opacity: .2;
+    }
+    .art-books { top: 4%; left: 1%; stroke: #e04869; }
+    .art-flight { top: 4%; right: 1%; }
+    .art-bag { bottom: 3%; left: 1%; }
+    .art-form { bottom: 3%; right: 1%; stroke: #e04869; }
+    @media (prefers-reduced-motion: no-preference) {
+        .art-plane { animation: admission-float 5s ease-in-out infinite alternate; }
+        .art-star { animation: admission-glow 3s ease-in-out infinite alternate; }
+    }
+    @keyframes admission-float { to { transform: translate(5px, -6px); } }
+    @keyframes admission-glow { to { opacity: .25; } }
+
+    .hero-school-logo {
+        display: block;
+        width: clamp(56px, 11svh, 96px);
+        height: auto;
+        margin: 0 auto 12px;
     }
 
     .hero-badge {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        background: rgba(255, 255, 255, 0.25);
-        backdrop-filter: blur(14px);
-        -webkit-backdrop-filter: blur(14px);
-        padding: 6px 18px;
+        background: #ecfdf5;
+        color: #166534;
+        padding: 6px 12px;
         border-radius: 50px;
-        font-size: 0.88rem;
+        font-size: 0.82rem;
         font-weight: 700;
-        border: 1px solid rgba(255, 255, 255, 0.45);
-        margin-bottom: 1.2rem;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        border: 1px solid #bbf7d0;
+        margin-bottom: 0.8rem;
     }
 
     .hero-badge .status-dot {
@@ -160,124 +178,233 @@
         box-shadow: 0 0 12px #ef4444;
     }
 
+    .hero-badge.closed {
+        background: #fff1f2;
+        color: #be123c;
+        border-color: #fecdd3;
+    }
+
     @keyframes pulse {
         0%, 100% { transform: scale(1); opacity: 1; }
         50% { transform: scale(1.3); opacity: 0.7; }
     }
 
     .hero-title {
-        font-size: clamp(1.75rem, 5vw, 2.85rem);
+        font-size: clamp(1.55rem, 4vw, 2.35rem);
         font-weight: 800;
-        line-height: 1.25;
-        margin-bottom: 0.6rem;
-        text-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+        line-height: 1.2;
+        margin: 0 0 0.45rem;
+        color: #172554;
     }
 
     .hero-subtitle {
-        font-size: clamp(0.95rem, 2.5vw, 1.2rem);
+        font-size: 0.95rem;
         font-weight: 500;
-        opacity: 0.95;
-        margin-bottom: 1.6rem;
-        line-height: 1.55;
+        color: #475569;
+        margin: 0 auto 1rem;
+        line-height: 1.5;
     }
 
-    /* Live Countdown Box */
+    .hero-subtitle small {
+        color: #64748b;
+        opacity: 1 !important;
+    }
+
+    /* Minimal, prominent live countdown */
     .countdown-card {
-        background: rgba(255, 255, 255, 0.2);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-        border: 1px solid rgba(255, 255, 255, 0.4);
-        border-radius: 22px;
-        padding: 1.2rem 1.4rem;
-        margin-bottom: 1.6rem;
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        width: min(100%, 620px);
+        margin: 1.25rem auto 1.5rem;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: center;
+        gap: 0.7rem;
+        background: transparent;
+        color: #334155;
     }
 
     .countdown-title {
-        font-size: 0.88rem;
+        width: fit-content;
+        margin-inline: auto;
+        padding: 0.35rem 0.85rem;
+        font-size: 0.9rem;
         font-weight: 700;
-        text-align: center;
-        margin-bottom: 0.9rem;
-        letter-spacing: 0.5px;
         display: flex;
         align-items: center;
-        justify-content: center;
-        gap: 6px;
+        gap: 4px;
+        white-space: nowrap;
+        color: #475569;
+        background: rgba(255,255,255,.8);
+        border: 1px solid rgba(226,232,240,.8);
+        border-radius: 999px;
     }
 
     .countdown-grid {
+        width: 100%;
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 10px;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(0.4rem, 2vw, 0.75rem);
     }
 
     .countdown-unit {
-        background: rgba(255, 255, 255, 0.3);
+        min-width: 0;
+        min-height: 84px;
+        padding: 0.75rem 0.35rem 0.65rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.35rem;
+        background: rgba(255,255,255,.86);
+        border: 1px solid rgba(226,232,240,.9);
         border-radius: 16px;
-        padding: 10px 4px;
-        text-align: center;
-        border: 1px solid rgba(255, 255, 255, 0.45);
-        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        box-shadow: 0 6px 20px rgba(15,23,42,.045);
     }
 
     .countdown-num {
-        font-size: clamp(1.4rem, 4.5vw, 2.1rem);
+        font-size: clamp(1.65rem, 4vw, 2.6rem);
         font-weight: 800;
-        line-height: 1.1;
-        font-family: 'K2D', sans-serif;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.04em;
+        line-height: .95;
+        color: #e04869;
     }
 
     .countdown-label {
-        font-size: 0.72rem;
+        font-size: clamp(.7rem, 1.4vw, .82rem);
         font-weight: 600;
-        opacity: 0.92;
-        margin-top: 3px;
+        color: #64748b;
+    }
+
+    @media (max-width: 576px) {
+        .countdown-card { margin-block: 1rem 1.25rem; gap: .6rem; }
+        .countdown-unit { min-height: 74px; border-radius: 13px; }
     }
 
     .hero-btn-group {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+        max-width: 780px;
+        margin: 0 auto;
+    }
+
+    .apply-level-label {
+        margin: 0 auto 0.55rem;
+        color: #334155;
+        font-size: 0.88rem;
+        font-weight: 700;
     }
 
     .hero-btn {
-        padding: 0.95rem 1.2rem;
-        border-radius: 18px;
+        min-width: 0;
+        min-height: 52px;
+        padding: 0.7rem 0.8rem;
+        border-radius: 14px;
         font-weight: 700;
-        font-size: 1rem;
+        font-size: 0.96rem;
         display: flex;
         align-items: center;
         justify-content: center;
-        gap: 8px;
+        gap: 7px;
         text-decoration: none;
-        transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-        border: none;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
     }
 
     .hero-btn-primary {
         background: #ffffff;
-        color: var(--primary-pink-dark);
+        color: #be123c;
+    }
+
+    .hero-btn-primary i {
+        flex: 0 0 auto;
     }
 
     .hero-btn-primary:hover {
         background: #fff0f3;
-        color: var(--primary-pink-dark);
-        transform: translateY(-3px) scale(1.02);
-        box-shadow: 0 12px 25px rgba(0, 0, 0, 0.22);
+        color: #be123c;
+        border-color: #fecdd3;
+        transform: translateY(-1px);
     }
 
     .hero-btn-secondary {
-        background: rgba(255, 255, 255, 0.25);
-        color: #ffffff;
-        border: 1.5px solid rgba(255, 255, 255, 0.45);
-        backdrop-filter: blur(12px);
+        background: #f8fafc;
+        color: #475569;
+        border: 1px solid #cbd5e1;
     }
 
     .hero-btn-secondary:hover {
-        background: rgba(255, 255, 255, 0.4);
-        color: #ffffff;
-        transform: translateY(-3px) scale(1.02);
+        background: #f1f5f9;
+        color: #334155;
+    }
+
+    @media (min-width: 576.01px) {
+        .layout-page .content-wrapper > .container-xxl.container-p-y {
+            padding-top: 0 !important;
+        }
+        .hero-banner {
+            width: auto;
+            max-width: none;
+            margin-inline: calc(-1 * var(--home-gutter));
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: grid;
+            place-items: center;
+            padding-block: 6rem !important;
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+        }
+        .hero-content { width: 100%; }
+    }
+
+    @media (max-width: 576px) {
+        .hero-banner {
+            width: calc(100% + 12px);
+            max-width: none;
+            min-height: calc(100vh - 68px);
+            min-height: calc(100dvh - 68px);
+            margin: -4px -6px 1.25rem;
+            padding: 1.25rem 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 0;
+            border-top: 4px solid transparent;
+            border-image: linear-gradient(90deg, #ff6b8b 0%, #56ccf2 100%) 1;
+            border-radius: 0;
+            background: linear-gradient(145deg, rgba(255, 107, 139, 0.08) 0%, #ffffff 52%, rgba(86, 204, 242, 0.12) 100%);
+            box-shadow: none;
+        }
+
+        .hero-content {
+            width: 100%;
+        }
+        .layout-page .content-wrapper > .container-xxl.container-p-y {
+            padding-top: 0 !important;
+        }
+        .home-content-wrapper > .hero-banner { margin-top: 0 !important; }
+        .admission-art { width: min(43%, 20vh); }
+        .art-books, .art-flight { top: 1%; }
+        .art-bag, .art-form { bottom: 1%; }
+    }
+
+    @media (max-width: 576px) and (max-height: 720px) {
+        .admission-art { width: 25%; opacity: .14; }
+    }
+
+    @media (min-width: 768px) {
+        .hero-btn-group { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 360px) {
+        .hero-banner { padding: 1rem 0.75rem; }
+        .hero-btn { font-size: 0.88rem; padding-inline: 0.45rem; }
+        .countdown-unit { min-height: 66px; padding-inline: .2rem; }
     }
 
     /* ============================================================
@@ -314,6 +441,9 @@
         gap: 14px;
         margin-bottom: 2.2rem;
         width: 100%;
+        max-width: 1160px;
+        margin-left: auto;
+        margin-right: auto;
     }
 
     @media (min-width: 768px) {
@@ -325,7 +455,7 @@
 
     @media (min-width: 1100px) {
         .action-grid {
-            grid-template-columns: repeat(6, 1fr);
+            grid-template-columns: repeat(4, 1fr);
             gap: 18px;
         }
     }
@@ -860,54 +990,86 @@ if (!isset($openLevels)) {
          1. HERO SECTION & LIVE COUNTDOWN (RESPONSIVE)
          ============================================================ -->
     <div class="hero-banner">
-        <div class="row align-items-center">
-            <div class="col-lg-7 col-xl-8">
-                <!-- Status Badge -->
-                <div class="hero-badge <?= ($isActualOpen && !empty($openLevels)) ? '' : 'closed' ?>">
-                    <span class="status-dot"></span>
-                    <span><?= ($isActualOpen && !empty($openLevels)) ? 'เปิดรับสมัครรอบที่ ' . esc($currentRound) . ' ปีการศึกษา ' . esc($currentYear) : 'ระบบปิดรับสมัครในขณะนี้' ?></span>
-                </div>
+        <svg class="admission-art art-books" viewBox="0 0 200 140" aria-hidden="true">
+            <g transform="rotate(-14 70 70)">
+                <path fill="#fff" d="M22 41q26-5 49 10 23-15 49-10v61q-24-5-49 10-25-15-49-10Z"/>
+                <path d="M71 51v61M30 42v52q21-2 41 12 20-14 41-12V42M40 57l19 5m-19 7 19 5m24-12 18-5m-18 17 18-5"/>
+                <path fill="#ff6b8b" d="M89 45v23l6-7 6 3V42Z"/>
+            </g>
+            <path class="art-star" d="M145 22q1 13 13 14-12 1-13 14-1-13-13-14 12-1 13-14Z"/>
+            <path stroke="#299acc" d="M142 100l36-40 9 8-36 40-14 6Zm30-33 9 8m-39 25 9 8"/>
+        </svg>
+        <svg class="admission-art art-flight" viewBox="0 0 200 140" aria-hidden="true">
+            <path stroke-dasharray="4 6" d="M8 110c49 29 88-42 56-39s-5 79 61 6"/>
+            <path class="art-plane" fill="#56ccf22b" d="M91 49l96-33-34 79-20-28-15 15 2-24Zm29 9 67-42-54 51m-15 15 15-15"/>
+            <path class="art-star" stroke="#e04869" d="M43 16q2 15 15 16-13 2-15 16-2-14-15-16 13-1 15-16Zm127 94v14m-7-7h14"/>
+        </svg>
+        <svg class="admission-art art-bag" viewBox="0 0 200 140" aria-hidden="true">
+            <g transform="rotate(12 72 75)">
+                <rect x="32" y="28" width="80" height="94" rx="24" fill="#56ccf21c"/>
+                <path d="M59 28a13 13 0 0 1 26 0M32 75H20v28q0 8 13 8m79-36h12v28q0 8-14 8M45 87h54m-10 0v8"/>
+                <rect x="45" y="76" width="54" height="35" rx="9"/>
+                <path d="M72 63l-10-9c-6-8 5-14 10-7 6-7 16-1 10 7Z" stroke="#e04869"/>
+            </g>
+            <path class="art-star" d="M157 35v18m-9-9h18m10 34v10m-5-5h10"/>
+        </svg>
+        <svg class="admission-art art-form" viewBox="0 0 200 140" aria-hidden="true">
+            <g transform="rotate(-12 100 70)">
+                <rect x="58" y="22" width="84" height="105" rx="9" fill="#fff"/>
+                <rect x="81" y="15" width="38" height="16" rx="5" fill="#fff"/>
+                <circle cx="84" cy="52" r="7"/>
+                <path d="M71 71a13 10 0 0 1 26 0Zm35-18h23m-23 11h16M72 85h55m-55 13h35m-35 13h24"/>
+                <circle cx="139" cy="106" r="22" stroke="#299acc" fill="#fff"/>
+                <path stroke="#299acc" d="M128 106l8 8 15-17"/>
+            </g>
+            <path class="art-star" d="M23 62v18m-9-9h18m131-51v14m-7-7h14"/>
+        </svg>
+        <div class="hero-content">
+            <img class="hero-school-logo" src="<?= base_url('public/assets/images/LogoSKJ_4.png') ?>" alt="ตราโรงเรียนสวนกุหลาบวิทยาลัย (จิรประวัติ) นครสวรรค์">
+            <div class="hero-badge <?= ($isActualOpen && !empty($openLevels)) ? '' : 'closed' ?>">
+                <span class="status-dot"></span>
+                <span><?= ($isActualOpen && !empty($openLevels)) ? 'เปิดรับสมัครรอบที่ ' . esc($currentRound) . ' · ปีการศึกษา ' . esc($currentYear) : 'ระบบปิดรับสมัครในขณะนี้' ?></span>
+            </div>
 
-                <h1 class="hero-title">
-                    ระบบรับสมัครนักเรียนออนไลน์<br>
-                    <span style="font-weight: 600; opacity: 0.95;">ปีการศึกษา <?= esc($currentYear) ?></span>
-                </h1>
+            <h1 class="hero-title">สมัครเรียนออนไลน์</h1>
 
-                <p class="hero-subtitle">
-                    โรงเรียนสวนกุหลาบวิทยาลัย (จิรประวัติ) นครสวรรค์<br>
-                    <small class="opacity-75">สังกัดองค์การบริหารส่วนจังหวัดนครสวรรค์</small>
-                </p>
+            <p class="hero-subtitle">
+                โรงเรียนสวนกุหลาบวิทยาลัย (จิรประวัติ) นครสวรรค์
+            </p>
 
-                <!-- Countdown Timer -->
-                <?php if (!empty($closeDateTime) || !empty($openDateTime)): ?>
-                <div class="countdown-card">
+            <!-- Show the countdown only when a real opening or closing time is configured. -->
+            <?php if (!empty($closeDateTime) || !empty($openDateTime)): ?>
+                <div class="countdown-card" aria-live="off">
                     <div class="countdown-title">
-                        <i class='bx bx-stopwatch fs-5'></i>
-                        <span id="countdownTitle"><?= $isActualOpen ? 'นับถอยหลังปิดรับสมัคร' : 'นับถอยหลังเปิดรับสมัคร' ?></span>
+                        <i class='bx bx-stopwatch'></i>
+                        <span id="countdownTitle"><?= $isActualOpen ? 'ปิดรับสมัครในอีก' : 'เปิดรับสมัครในอีก' ?></span>
                     </div>
-                    <div class="countdown-grid">
+                    <div class="countdown-grid" aria-label="เวลาที่เหลือ">
                         <div class="countdown-unit">
-                            <div class="countdown-num" id="cdDays">00</div>
-                            <div class="countdown-label">วัน</div>
+                            <span class="countdown-num" id="cdDays">00</span>
+                            <span class="countdown-label">วัน</span>
                         </div>
                         <div class="countdown-unit">
-                            <div class="countdown-num" id="cdHours">00</div>
-                            <div class="countdown-label">ชั่วโมง</div>
+                            <span class="countdown-num" id="cdHours">00</span>
+                            <span class="countdown-label">ชั่วโมง</span>
                         </div>
                         <div class="countdown-unit">
-                            <div class="countdown-num" id="cdMinutes">00</div>
-                            <div class="countdown-label">นาที</div>
+                            <span class="countdown-num" id="cdMinutes">00</span>
+                            <span class="countdown-label">นาที</span>
                         </div>
                         <div class="countdown-unit">
-                            <div class="countdown-num" id="cdSeconds">00</div>
-                            <div class="countdown-label">วินาที</div>
+                            <span class="countdown-num" id="cdSeconds">00</span>
+                            <span class="countdown-label">วินาที</span>
                         </div>
                     </div>
                 </div>
-                <?php endif; ?>
+            <?php endif; ?>
 
-                <!-- Action Buttons -->
-                <div class="hero-btn-group" id="apply-section" style="<?= count($openLevels) > 2 ? 'grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));' : '' ?>">
+            <div class="apply-level-label">
+                <?= ($isActualOpen && !empty($openLevels)) ? 'เลือกชั้นเรียนที่ต้องการสมัคร' : 'บริการสำหรับผู้สมัคร' ?>
+            </div>
+
+            <div class="hero-btn-group" id="apply-section">
                     <?php if ($isActualOpen && !empty($openLevels)): ?>
                         <?php foreach ($openLevels as $l_num): 
                             $is_jr = $l_num <= 3;
@@ -923,12 +1085,6 @@ if (!isset($openLevels)) {
                             <i class='bx bx-lock-alt'></i> ระบบปิดรับสมัครในขณะนี้
                         </button>
                     <?php endif; ?>
-                </div>
-            </div>
-
-            <!-- Mascot / Hero Graphic on Desktop -->
-            <div class="col-lg-5 col-xl-4 d-none d-lg-flex justify-content-center">
-                <img src="<?= base_url('public/images/mascot.png') ?>" alt="SKJ Admission Mascot" class="img-fluid" style="max-height: 420px; filter: drop-shadow(0 18px 30px rgba(0,0,0,0.25));" onerror="this.src='https://skj.ac.th/uploads/logoSchool/LogoSKJ_4.png';">
             </div>
         </div>
     </div>
@@ -937,47 +1093,11 @@ if (!isset($openLevels)) {
          2. SMART QUICK ACTIONS (TOUCH-FRIENDLY CARDS)
          ============================================================ -->
     <div class="section-header">
-        <h2 class="section-title"><i class='bx bxs-grid-alt'></i> เมนูบริการหลัก</h2>
-        <p class="section-desc">เข้าถึงบริการและระบบตรวจสอบต่างๆ ได้สะดวกรวดเร็ว</p>
+        <h2 class="section-title"><i class='bx bxs-grid-alt'></i> บริการสำหรับผู้สมัคร</h2>
+        <p class="section-desc">ตรวจสอบข้อมูลและติดตามขั้นตอนหลังสมัคร</p>
     </div>
 
     <div class="action-grid">
-        <!-- สมัครเรียน Action Cards (Dynamic) -->
-        <?php if ($isActualOpen && !empty($openLevels)): ?>
-            <?php if (count($openLevels) <= 3): ?>
-                <?php foreach ($openLevels as $l_num): 
-                    $is_jr = $l_num <= 3;
-                    $icon_class = $is_jr ? 'icon-pink' : 'icon-blue';
-                    $icon_i = $is_jr ? 'bx-user-voice' : 'bx-award';
-                    $sub_label = ($l_num == 1) ? 'มัธยมศึกษาปีที่ 1' : (($l_num == 4) ? 'มัธยมศึกษาปีที่ 4' : 'มัธยมศึกษาปีที่ ' . $l_num);
-                ?>
-                <a href="javascript:void(0);" onclick="openRegisterPDPA(<?= $l_num ?>)" class="action-card">
-                    <div class="action-icon-wrap <?= $icon_class ?>">
-                        <i class='bx <?= $icon_i ?>'></i>
-                    </div>
-                    <div class="action-title">สมัคร ม.<?= $l_num ?></div>
-                    <div class="action-subtitle"><?= $sub_label ?></div>
-                </a>
-                <?php endforeach; ?>
-            <?php else: ?>
-                <a href="javascript:void(0);" onclick="showLevelChoiceModal()" class="action-card">
-                    <div class="action-icon-wrap icon-pink">
-                        <i class='bx bx-user-plus'></i>
-                    </div>
-                    <div class="action-title">สมัครเรียน</div>
-                    <div class="action-subtitle">เลือก ม.<?= implode(', ม.', $openLevels) ?></div>
-                </a>
-            <?php endif; ?>
-        <?php else: ?>
-            <a href="javascript:void(0);" onclick="alertClosedSystem()" class="action-card">
-                <div class="action-icon-wrap icon-pink" style="opacity: 0.6;">
-                    <i class='bx bx-lock-alt'></i>
-                </div>
-                <div class="action-title">สมัครเรียน</div>
-                <div class="action-subtitle">ปิดรับสมัคร</div>
-            </a>
-        <?php endif; ?>
-
         <!-- ตรวจสอบสถานะ -->
         <a href="<?= site_url('new-admission/status') ?>" class="action-card">
             <div class="action-icon-wrap icon-purple">
@@ -1229,7 +1349,8 @@ if (!isset($openLevels)) {
                         <?php 
                         $groupedSchedules = [];
                         foreach ($schedules as $sc) {
-                            $hash = md5($sc->schedule_round . $sc->schedule_recruit_start . $sc->schedule_recruit_end . $sc->schedule_exam . $sc->schedule_announce . $sc->schedule_report);
+                            $eligibleAnnounce = $sc->schedule_eligible_announce ?? '';
+                            $hash = md5($sc->schedule_round . $sc->schedule_recruit_start . $sc->schedule_recruit_end . $sc->schedule_exam . $eligibleAnnounce . $sc->schedule_announce . $sc->schedule_report);
                             if (!isset($groupedSchedules[$hash])) {
                                 $sc->levels = [$sc->schedule_level];
                                 $groupedSchedules[$hash] = $sc;
@@ -1253,6 +1374,9 @@ if (!isset($openLevels)) {
                                 <p class="timeline-desc text-muted mt-1" style="font-size: 0.85rem;">
                                     <?php if ($sc->schedule_exam): ?>
                                         <strong>สอบ:</strong> <?= $datethai->thai_date_short(strtotime($sc->schedule_exam)) ?> <br>
+                                    <?php endif; ?>
+                                    <?php if (!empty($eligibleAnnounce)): ?>
+                                        <strong>ประกาศรายชื่อผู้มีสิทธิ์สอบ:</strong> <?= $datethai->thai_date_short(strtotime($eligibleAnnounce)) ?> <br>
                                     <?php endif; ?>
                                     <?php if ($sc->schedule_announce): ?>
                                         <strong>ประกาศผล:</strong> <?= $datethai->thai_date_short(strtotime($sc->schedule_announce)) ?> <br>
@@ -1440,7 +1564,7 @@ if (!isset($openLevels)) {
     }
 
     // SweetAlert2 School Announcement
-    <?php if (!empty($systemStatus->onoff_comment)): ?>
+    <?php if (!empty($systemStatus->onoff_comment) && ($systemStatus->onoff_regis ?? 'off') !== 'on'): ?>
     function showAnnouncementSwal(forceShow = false) {
         const announceRaw = '<?= addslashes(preg_replace('/\s+/', ' ', $systemStatus->onoff_comment)) ?>';
         const storageKey = 'skj_hide_swal_announce_' + encodeURIComponent(announceRaw).substring(0, 32);

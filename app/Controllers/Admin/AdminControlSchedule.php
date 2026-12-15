@@ -126,6 +126,7 @@ class AdminControlSchedule extends BaseController
         $recruitStart = $this->toGregorianDateTime($this->request->getPost('schedule_recruit_start'));
         $recruitEnd = $this->toGregorianDateTime($this->request->getPost('schedule_recruit_end'));
         $exam = $this->toGregorianDate($this->request->getPost('schedule_exam'));
+        $eligibleAnnounce = $this->toGregorianDate($this->request->getPost('schedule_eligible_announce'));
         $announce = $this->toGregorianDate($this->request->getPost('schedule_announce'));
         $report = $this->toGregorianDate($this->request->getPost('schedule_report'));
 
@@ -143,6 +144,7 @@ class AdminControlSchedule extends BaseController
             'schedule_recruit_start' => $recruitStart,
             'schedule_recruit_end' => $recruitEnd,
             'schedule_exam' => $exam,
+            'schedule_eligible_announce' => $eligibleAnnounce,
             'schedule_announce' => $announce,
             'schedule_report' => $report
         ];
@@ -176,6 +178,7 @@ class AdminControlSchedule extends BaseController
         $recruitStart = $this->toGregorianDateTime($this->request->getPost('schedule_recruit_start'));
         $recruitEnd = $this->toGregorianDateTime($this->request->getPost('schedule_recruit_end'));
         $exam = $this->toGregorianDate($this->request->getPost('schedule_exam'));
+        $eligibleAnnounce = $this->toGregorianDate($this->request->getPost('schedule_eligible_announce'));
         $announce = $this->toGregorianDate($this->request->getPost('schedule_announce'));
         $report = $this->toGregorianDate($this->request->getPost('schedule_report'));
 
@@ -193,6 +196,7 @@ class AdminControlSchedule extends BaseController
             'schedule_recruit_start' => $recruitStart,
             'schedule_recruit_end' => $recruitEnd,
             'schedule_exam' => $exam,
+            'schedule_eligible_announce' => $eligibleAnnounce,
             'schedule_announce' => $announce,
             'schedule_report' => $report
         ];

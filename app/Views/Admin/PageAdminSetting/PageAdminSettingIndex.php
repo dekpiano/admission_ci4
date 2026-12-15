@@ -361,6 +361,10 @@
             altInput: true,
             altFormat: "j F Y H:i น.",
             formatDate: function(date, format, locale) {
+                // Keep the named input value ISO/Gregorian; Thai BE is for display only.
+                if (format.indexOf("Y-m-d") === 0) {
+                    return flatpickr.formatDate(date, format, locale);
+                }
                 const thaiMonths = (locale && locale.months) ? locale.months.longhand : [
                     "มกราคม", "กุมภาพันธ์", "มีนาคม", "เมษายน", "พฤษภาคม", "มิถุนายน",
                     "กรกฎาคม", "สิงหาคม", "กันยายน", "ตุลาคม", "พฤศจิกายน", "ธันวาคม"

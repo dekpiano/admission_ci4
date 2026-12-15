@@ -639,8 +639,8 @@ class AdminControlReport extends BaseController
         $html .= '<div style="position:absolute;top:531px;left:620px; width:100%">' . ($confrim->stu_birthProvirce ?? '') . '</div>';
         $html .= '<div style="position:absolute;top:553px;left:240px; width:100%">' . ($confrim->stu_birthHospital ?? '') . '</div>';
 
-        $html .= '<div style="position:absolute;top:618px;left:160px; width:100%">' . ($confrim->stu_nationality ?? '') . '</div>';
-        $html .= '<div style="position:absolute;top:618px;left:330px; width:100%">' . ($confrim->stu_race ?? '') . '</div>';
+        $html .= '<div style="position:absolute;top:618px;left:160px; width:100%">' . ($confrim->stu_race ?? '') . '</div>';
+        $html .= '<div style="position:absolute;top:618px;left:330px; width:100%">' . ($confrim->stu_nationality ?? '') . '</div>';
         $html .= '<div style="position:absolute;top:618px;left:520px; width:100%">' . ($confrim->stu_religion ?? '') . '</div>';
         $html .= '<div style="position:absolute;top:618px;left:680px; width:100%">' . ($confrim->stu_bloodType ?? '') . '</div>';
         $html .= '<div style="position:absolute;top:640px;left:180px; width:100%">' . ($confrim->stu_diseaes ?? '') . '</div>';
@@ -1096,8 +1096,8 @@ class AdminControlReport extends BaseController
         $html .= '<div style="position:absolute;top:510px;left:420px; width:100%">' . $TH_Month[$date_M_birt - 1] . '</div>';
         $html .= '<div style="position:absolute;top:510px;left:650px; width:100%">' . $date_Y_birt . '</div>';
 
-        $html .= '<div style="position:absolute;top:618px;left:160px; width:100%">' . $confrim->stu_nationality . '</div>';
-        $html .= '<div style="position:absolute;top:618px;left:330px; width:100%">' . $confrim->stu_race . '</div>';
+        $html .= '<div style="position:absolute;top:618px;left:160px; width:100%">' . $confrim->stu_race . '</div>';
+        $html .= '<div style="position:absolute;top:618px;left:330px; width:100%">' . $confrim->stu_nationality . '</div>';
         $html .= '<div style="position:absolute;top:618px;left:520px; width:100%">' . $confrim->stu_religion . '</div>';
         $html .= '<div style="position:absolute;top:618px;left:680px; width:100%">' . $confrim->stu_bloodType . '</div>';
 

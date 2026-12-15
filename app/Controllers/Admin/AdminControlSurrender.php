@@ -252,8 +252,8 @@ class AdminControlSurrender extends BaseController
         $html .= '<div style="position:absolute;top:531px;left:620px; width:100%">' . $confrim[0]->stu_birthProvirce . '</div>';
         $html .= '<div style="position:absolute;top:553px;left:240px; width:100%">' . $confrim[0]->stu_birthHospital . '</div>';
 
-        $html .= '<div style="position:absolute;top:618px;left:160px; width:100%">' . $confrim[0]->stu_nationality . '</div>';
-        $html .= '<div style="position:absolute;top:618px;left:330px; width:100%">' . $confrim[0]->stu_race . '</div>';
+        $html .= '<div style="position:absolute;top:618px;left:160px; width:100%">' . $confrim[0]->stu_race . '</div>';
+        $html .= '<div style="position:absolute;top:618px;left:330px; width:100%">' . $confrim[0]->stu_nationality . '</div>';
         $html .= '<div style="position:absolute;top:618px;left:520px; width:100%">' . $confrim[0]->stu_religion . '</div>';
         $html .= '<div style="position:absolute;top:618px;left:680px; width:100%">' . $confrim[0]->stu_bloodType . '</div>';
         $html .= '<div style="position:absolute;top:640px;left:180px; width:100%">' . $confrim[0]->stu_diseaes . '</div>';

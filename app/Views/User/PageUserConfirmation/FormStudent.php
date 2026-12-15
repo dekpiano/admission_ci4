@@ -211,20 +211,20 @@
                     $religion_options = ["พุทธ", "อิสลาม", "คริสต์", "ฮินดู", "ซิกข์", "ไม่นับถือศาสนา", "อื่นๆ"];
                 ?>
                 <div class="col-md-4">
-                    <label for="stu_nationality" class="form-label">เชื้อชาติ <span class="text-danger">*</span></label>
-                    <select class="form-select" id="stu_nationality" name="stu_nationality" required>
+                    <label for="stu_race" class="form-label">เชื้อชาติ <span class="text-danger">*</span></label>
+                    <select class="form-select" id="stu_race" name="stu_race" required>
                         <option value="">เลือกเชื้อชาติ</option>
                         <?php foreach($nation_options as $op): ?>
-                            <option value="<?=$op?>" <?=($stuConf[0]->stu_nationality ?? $stu[0]->recruit_nationality) == $op ? 'selected' : ''?>><?=$op?></option>
+                            <option value="<?=$op?>" <?=($stuConf[0]->stu_race ?? $stu[0]->recruit_race) == $op ? 'selected' : ''?>><?=$op?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
                 <div class="col-md-4">
-                    <label for="stu_race" class="form-label">สัญชาติ <span class="text-danger">*</span></label>
-                    <select class="form-select" id="stu_race" name="stu_race" required>
+                    <label for="stu_nationality" class="form-label">สัญชาติ <span class="text-danger">*</span></label>
+                    <select class="form-select" id="stu_nationality" name="stu_nationality" required>
                         <option value="">เลือกสัญชาติ</option>
                         <?php foreach($nation_options as $op): ?>
-                            <option value="<?=$op?>" <?=($stuConf[0]->stu_race ?? $stu[0]->recruit_race) == $op ? 'selected' : ''?>><?=$op?></option>
+                            <option value="<?=$op?>" <?=($stuConf[0]->stu_nationality ?? $stu[0]->recruit_nationality) == $op ? 'selected' : ''?>><?=$op?></option>
                         <?php endforeach; ?>
                     </select>
                 </div>
