@@ -1124,6 +1124,53 @@
         transform: translateY(-2px);
     }
 
+    .contact-detail-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .7rem;
+        margin-top: .85rem;
+    }
+
+    .contact-detail-panel {
+        min-width: 0;
+        padding: .9rem 1rem;
+        border: 1px solid rgba(255, 107, 139, .22);
+        border-radius: 16px;
+        background: linear-gradient(135deg, rgba(255, 107, 139, .07), rgba(255, 255, 255, .95));
+    }
+
+    .contact-detail-panel.academic {
+        border-color: rgba(86, 204, 242, .3);
+        background: linear-gradient(135deg, rgba(86, 204, 242, .1), rgba(255, 255, 255, .95));
+    }
+
+    .contact-detail-title {
+        display: flex;
+        align-items: center;
+        gap: .45rem;
+        margin-bottom: .35rem;
+        color: #1e293b;
+        font-size: .83rem;
+        font-weight: 800;
+    }
+
+    .contact-detail-title i { color: var(--primary-pink-dark); font-size: 1.05rem; }
+    .contact-detail-panel.academic .contact-detail-title i { color: var(--primary-blue-dark); }
+
+    .contact-detail-panel p {
+        margin: 0;
+        color: #526176;
+        font-size: .78rem;
+        line-height: 1.65;
+    }
+
+    .contact-detail-panel a { color: #216b92; font-weight: 800; text-decoration: none; }
+    .contact-detail-panel a:hover { text-decoration: underline; }
+
+    @media (max-width: 767px) {
+        .contact-detail-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
     /* Modal Styling */
     .modal-content-modern {
         border-radius: 24px;
@@ -1507,6 +1554,17 @@ if (!isset($openLevels)) {
                         <small class="text-muted"><?= esc($contact_info['phone'] ?? '056-009-667') ?></small>
                     </div>
                 </a>
+
+                <div class="contact-detail-grid">
+                    <section class="contact-detail-panel">
+                        <div class="contact-detail-title"><i class='bx bx-map-pin' aria-hidden="true"></i> สมัครด้วยตนเอง</div>
+                        <p>ห้องประชุมกลิ่นกุหลาบ อาคาร 4 (น่านนที)<br>โรงเรียนสวนกุหลาบวิทยาลัย (จิรประวัติ) นครสวรรค์<br>ในวันและเวลาราชการ</p>
+                    </section>
+                    <section class="contact-detail-panel academic">
+                        <div class="contact-detail-title"><i class='bx bx-support' aria-hidden="true"></i> สอบถามเพิ่มเติม</div>
+                        <p>กลุ่มงานวิชาการ โทร. <a href="tel:056200765">056 200 765 ต่อ 904</a><br>ในวันและเวลาราชการ</p>
+                    </section>
+                </div>
 
                 <div class="mt-3 p-3 bg-light rounded-3 text-muted small">
                     <i class='bx bx-time-five me-1 text-primary'></i> <strong>เวลาทำการ:</strong> <?= esc($contact_info['office_hours'] ?? 'จันทร์ - ศุกร์ 08:30 - 16:30 น.') ?><br>
