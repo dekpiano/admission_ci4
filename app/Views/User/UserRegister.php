@@ -432,6 +432,12 @@
                     id="regisForm" class="needs-validation" novalidate>
                     <?= csrf_field() ?>
                     <input type="hidden" name="recruit_regLevel" value="<?= $level ?>">
+                    <?php if (!empty($legacy['recruit_guardianName'])): ?>
+                        <p class="text-center text-muted">ผู้ปกครองตามข้อมูลเดิม:
+                            <?= esc($legacy['recruit_guardianName']) ?>
+                            <?= esc($legacy['recruit_guardianJob'] ?? '') ?>
+                        </p>
+                    <?php endif; ?>
 
                     <!-- Hidden inputs for sports fields - always submitted with form -->
                     <input type="hidden" name="recruit_agegroup" id="recruit_agegroup_hidden" value="">
@@ -974,22 +980,31 @@
 
                         <div class="row">
 
-                            <div class="col-md-6 mb-3">
-                                <label for="recruit_certificateEdu" class="form-label">ปพ.1 (หน้า) <span
+                            <?php
+                            $educationLabel = (string) $level === '1' ? 'หลักฐานการศึกษา' : 'ปพ.1 (หน้า)';
+                            ?>
+                            <div class="col-12 mb-4">
+                                <label for="recruit_certificateEdu" class="form-label d-block"><?= esc($educationLabel) ?> <span
                                         class="text-danger">*</span></label>
-                                <input class="form-control" type="file"
+                                <?php if ((string) $level === '1'): ?>
+                                    <div class="small text-muted mb-2">ปพ.7 หรือใบรับรองผลการเรียน: เลือก 1 ไฟล์<br>ปพ.1: เลือกพร้อมกัน 2 ไฟล์ (ด้านหน้าและด้านหลัง)</div>
+                                    <div id="educationSelection" class="text-center" aria-live="polite"></div>
+                                <?php endif; ?>
+                                <?= view('User/DocumentExample', ['kind' => (string) $level === '1' ? 'choice' : 'front']) ?>
+                                <input class="form-control" type="file" id="recruit_certificateEdu" <?= (string) $level === '1' ? 'multiple' : '' ?>
                                     name="recruit_certificateEdu" accept=".jpg,.jpeg,.png" required
                                     onchange="previewImage(this, 'preview_certificate')">
                                 <div class="mt-2 text-center">
-                                    <img id="preview_certificate" src="#" alt="ตัวอย่าง ปพ.1 (หน้า)"
+                                    <img id="preview_certificate" src="#" alt="ตัวอย่าง <?= esc($educationLabel) ?>"
                                         class="img-thumbnail d-none" style="max-height: 200px;">
                                     <p id="preview_certificate_name" class="d-none text-muted small"></p>
                                 </div>
                             </div>
-                            <div class="col-md-6 mb-3">
-                                <label for="recruit_certificateEduB" class="form-label">ปพ.1 (หลัง) <span
+                            <div class="col-12 mb-4" id="educationBack" <?= (string) $level === '1' ? 'hidden' : '' ?>>
+                                <label for="recruit_certificateEduB" class="form-label d-block">ปพ.1 (หลัง) <span
                                         class="text-danger">*</span></label>
-                                <input class="form-control" type="file" id="recruit_certificateEduB"
+                                <?= view('User/DocumentExample', ['kind' => 'back']) ?>
+                                <input class="form-control" type="file" id="recruit_certificateEduB" <?= (string) $level === '1' ? 'disabled' : '' ?>
                                     name="recruit_certificateEduB" accept=".jpg,.jpeg,.png" required
                                     onchange="previewImage(this, 'preview_certificateB')">
                                 <div class="mt-2 text-center">
@@ -998,9 +1013,14 @@
                                     <p id="preview_certificateB_name" class="d-none text-muted small"></p>
                                 </div>
                             </div>
-                            <div class="col-md-6 mb-3">
-                                <label for="recruit_copyidCard" class="form-label">สำเนาบัตรประชาชน <span
+
+                            <?php if ((string) $level === '4'): ?>
+                                <?= view('User/StudentCertificate', ['filename' => null]) ?>
+                            <?php endif; ?>
+                            <div class="col-12 mb-4">
+                                <label for="recruit_copyidCard" class="form-label d-block">รูปถ่ายบัตรประชาชนตัวจริงของนักเรียน (ไม่ใช้สำเนา) <span
                                         class="text-danger">*</span></label>
+                                <?= view('User/DocumentExample', ['kind' => 'card']) ?>
                                 <input class="form-control" type="file" id="recruit_copyidCard"
                                     name="recruit_copyidCard" accept=".jpg,.jpeg,.png" required
                                     onchange="previewImage(this, 'preview_idcard')">
@@ -2228,6 +2248,42 @@
             </div>`;
         }
 
+        // Show uploaded document images in the final review modal.
+        const documentInputs = [
+            ['recruit_certificateEdu', 'หลักฐานการศึกษา'],
+            ['recruit_certificateEduB', 'ปพ.1 ด้านหลัง'],
+            ['recruit_studentCertificate', 'ใบรับรองความเป็นนักเรียน'],
+            ['recruit_copyidCard', 'บัตรประชาชนตัวจริง']
+        ];
+        const reviewImages = [];
+        const reviewObjectUrls = [];
+        documentInputs.forEach(([name, label]) => {
+            const input = document.querySelector(`input[name="${name}"]`);
+            if (!input || input.disabled) return;
+            Array.from(input.files || []).forEach((file, index) => {
+                if (!file.type.startsWith('image/')) return;
+                const url = URL.createObjectURL(file);
+                reviewObjectUrls.push(url);
+                const safeName = file.name.replace(/[&<>"']/g, char => ({
+                    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+                })[char]);
+                const sideLabel = name === 'recruit_certificateEdu' && input.multiple && input.files.length === 2
+                    ? `${label} ด้าน${index === 0 ? 'หน้า' : 'หลัง'}`
+                    : label;
+                reviewImages.push(`<figure style="width:min(46%,190px);margin:4px;text-align:center;">
+                    <img src="${url}" alt="${sideLabel}" style="width:100%;max-height:180px;object-fit:contain;border:1px solid #cbd5e1;border-radius:8px;background:#fff;">
+                    <figcaption style="font-size:.75rem;font-weight:600;margin-top:4px;overflow-wrap:anywhere;">${sideLabel}</figcaption>
+                    <small style="font-size:.68rem;color:#64748b;overflow-wrap:anywhere;">${safeName}</small>
+                </figure>`);
+            });
+        });
+        const documentPreviewHtml = `<section style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-bottom:8px;">
+            <strong style="display:block;margin-bottom:6px;color:#334155;">ภาพเอกสารที่เลือก</strong>
+            <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;">
+                ${reviewImages.length ? reviewImages.join('') : '<span style="color:#b91c1c;">ยังไม่มีภาพเอกสารที่เลือก</span>'}
+            </div>
+        </section>`;
+
         // Group 1: ข้อมูลการสมัคร
         let g1 = `<div style="background:#f8fafc;border-radius:10px;padding:10px 12px;margin-bottom:8px;">`;
         g1 += groupTitle('bx-bookmark', '#e11d48', 'ข้อมูลการสมัคร');
@@ -2292,7 +2348,7 @@
         const fullHtml = `
             ${photoHtml}
             <div style="padding:10px 4px;max-height:60vh;overflow-y:auto;">
-                ${warningHtml}${g1}${g2}${g3}${g4}
+                ${warningHtml}${documentPreviewHtml}${g1}${g2}${g3}${g4}
             </div>
         `;
 
@@ -2312,6 +2368,7 @@
                 htmlContainer: 'text-start px-0',
             }
         }).then((result) => {
+            reviewObjectUrls.forEach(url => URL.revokeObjectURL(url));
             if (result.isConfirmed) {
                 // Trigger confirmSubmitBtn click logic
                 $('#confirmSubmitBtn').trigger('click');
@@ -2374,8 +2431,13 @@
     function restoreFormDraft() {
         try {
             const savedDataJson = localStorage.getItem(draftStorageKey);
-            if (!savedDataJson) return false;
-            const data = JSON.parse(savedDataJson);
+            const legacy = <?= json_encode($legacy ?? [], JSON_HEX_TAG | JSON_HEX_AMP | JSON_INVALID_UTF8_SUBSTITUTE) ?>;
+            const saved = savedDataJson ? JSON.parse(savedDataJson) : null;
+            const sameCard = saved && String(saved.recruit_idCard || '').replace(/-/g, '') ===
+                document.getElementById('recruit_idCard').value.replace(/-/g, '');
+            const data = {...legacy, ...(sameCard ? saved : {})};
+            delete data.recruit_idCard;
+            delete data.recruit_regLevel;
             if (!data || Object.keys(data).length === 0) return false;
 
             console.log('Restoring form draft from localStorage...');
@@ -2408,6 +2470,10 @@
 
             // 3. Restore all inputs & selects
             for (const [key, value] of Object.entries(data)) {
+                if (key in legacy) {
+                    const visible = document.getElementById(key + '_input');
+                    if (visible) visible.value = value;
+                }
                 if (value === null || value === undefined || value === '') continue;
 
                 // Direct input by name or id
@@ -2441,7 +2507,7 @@
             if (data.recruit_oldSchool) {
                 $('#recruit_oldSchool').val(data.recruit_oldSchool);
                 const select2School = $('#recruit_oldSchool_select');
-                if (select2School.length && !select2School.find("option[value='" + data.recruit_oldSchool + "']").length) {
+                if (select2School.length && !Array.from(select2School[0].options).some(opt => opt.value === data.recruit_oldSchool)) {
                     const newOpt = new Option(data.recruit_oldSchool, data.recruit_oldSchool, true, true);
                     select2School.append(newOpt).trigger('change');
                 }
@@ -2460,6 +2526,7 @@
             }
 
             // 6. Restore Step
+            if (!sameCard) return false;
             const savedStepNum = parseInt(localStorage.getItem(draftStepKey)) || parseInt(sessionStorage.getItem(savedStepKey)) || 1;
             if (savedStepNum >= 1 && savedStepNum <= totalSteps) {
                 showStep(savedStepNum);
@@ -2565,9 +2632,9 @@
             'recruit_district': 'อำเภอที่ตั้งโรงเรียนเดิม',
             'recruit_province': 'จังหวัดที่ตั้งโรงเรียนเดิม',
             'recruit_grade': 'เกรดเฉลี่ยสะสม (GPAX)',
-            'recruit_certificateEdu': 'เอกสาร ปพ.1 (ด้านหน้า)',
+            'recruit_certificateEdu': <?= json_encode($educationLabel, JSON_UNESCAPED_UNICODE) ?>,
             'recruit_certificateEduB': 'เอกสาร ปพ.1 (ด้านหลัง)',
-            'recruit_copyidCard': 'สำเนาบัตรประจำตัวประชาชน',
+            'recruit_copyidCard': 'รูปถ่ายบัตรประชาชนตัวจริงของนักเรียน (ไม่ใช้สำเนา)',
             'captcha_answer': 'รหัสยืนยัน CAPTCHA',
             'recruit_sportPosition_input': 'ตำแหน่งชนิดกีฬา',
             'recruit_sportPosition': 'ตำแหน่งชนิดกีฬา',
@@ -2898,7 +2965,7 @@
         if (step === 5) {
             const certFront = document.querySelector('input[name="recruit_certificateEdu"]');
             if (certFront && certFront.hasAttribute('required') && (!certFront.files || certFront.files.length === 0)) {
-                markInvalid(certFront, 'เอกสาร ปพ.1 (ด้านหน้า)');
+                markInvalid(certFront, <?= json_encode($educationLabel, JSON_UNESCAPED_UNICODE) ?>);
             } else if (certFront) {
                 markValid(certFront);
             }
@@ -2910,9 +2977,16 @@
                 markValid(certBack);
             }
 
+            const studentCertificate = document.getElementById('recruit_studentCertificate');
+            if (studentCertificate && !studentCertificate.files.length) {
+                markInvalid(studentCertificate, 'ใบรับรองความเป็นนักเรียน');
+            } else if (studentCertificate) {
+                markValid(studentCertificate);
+            }
+
             const copyIdCard = document.querySelector('input[name="recruit_copyidCard"]');
             if (copyIdCard && copyIdCard.hasAttribute('required') && (!copyIdCard.files || copyIdCard.files.length === 0)) {
-                markInvalid(copyIdCard, 'สำเนาบัตรประจำตัวประชาชน');
+                markInvalid(copyIdCard, 'รูปถ่ายบัตรประชาชนตัวจริงของนักเรียน (ไม่ใช้สำเนา)');
             } else if (copyIdCard) {
                 markValid(copyIdCard);
             }

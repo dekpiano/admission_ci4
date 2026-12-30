@@ -133,7 +133,7 @@ class UserControlAdmission extends BaseController
 
     public function update_student()
     {
-        if ($this->request->getMethod() === 'post') {
+        if ($this->request->is('post')) {
             $recruit_id = $this->request->getPost('recruit_id');
             $original_student = $this->admissionModel->find($recruit_id);
 
@@ -189,6 +189,27 @@ class UserControlAdmission extends BaseController
 
             $post = $this->request->getPost();
             $openyear = $this->dataAll()['checkYear']->openyear_year;
+
+            $uploadCertificate = false;
+            if ((string) $original_student['recruit_regLevel'] === '4') {
+                $certificate = $this->request->getFile('recruit_studentCertificate');
+                $uploadCertificate = $certificate && $certificate->getError() !== UPLOAD_ERR_NO_FILE;
+                if (!$uploadCertificate && !is_student_certificate($original_student['recruit_copyAddress'] ?? null)) {
+                    return $this->response->setJSON(['status' => 'error', 'message' => 'กรุณาแนบใบรับรองความเป็นนักเรียน']);
+                }
+                if ($uploadCertificate && (!$certificate->isValid() || !in_array($certificate->getMimeType(), ['image/jpeg', 'image/png'], true))) {
+                    return $this->response->setJSON(['status' => 'error', 'message' => 'กรุณาแนบใบรับรองความเป็นนักเรียนเป็นภาพ JPG หรือ PNG']);
+                }
+            }
+            $isM1 = (string) $original_student['recruit_regLevel'] === '1';
+            $hadBack = !empty($original_student['recruit_certificateEduB']);
+            $needsBack = !$isM1 || ($post['educationType'] ?? ($hadBack ? 'pp1' : 'pp7')) === 'pp1';
+            if ($needsBack && !$hadBack && !$this->request->getFile('recruit_certificateEduB')?->isValid()) {
+                return $this->response->setJSON(['status' => 'error', 'message' => 'กรุณาแนบ ปพ.1 ด้านหลัง']);
+            }
+            if ($isM1 && $needsBack !== $hadBack && !$this->request->getFile('recruit_certificateEdu')?->isValid()) {
+                return $this->response->setJSON(['status' => 'error', 'message' => 'กรุณาแนบหลักฐานการศึกษาใหม่เมื่อเปลี่ยนประเภท']);
+            }
 
             // Handle Course Ranks
             $ranks = [];
@@ -262,29 +283,52 @@ class UserControlAdmission extends BaseController
             $file_fields_upload = ['recruit_certificateEdu', 'recruit_certificateEduB', 'recruit_copyidCard'];
             $folder_map = [
                 'recruit_certificateEdu' => 'certificate',
+                'recruit_studentCertificate' => 'copyAddress',
                 'recruit_certificateEduB' => 'certificateB',
                 'recruit_copyidCard' => 'copyidCard',
             ];
 
+            if ($uploadCertificate) {
+                $file_fields_upload[] = 'recruit_studentCertificate';
+            }
+            $replacedDocuments = [];
             foreach ($file_fields_upload as $field) {
+                if (!$needsBack && $field === 'recruit_certificateEduB') {
+                    continue;
+                }
                 $file = $this->request->getFile($field);
                 if ($file && $file->isValid() && !$file->hasMoved()) {
                     $folder = $folder_map[$field];
                     $subPath = 'admission/recruitstudent/m' . $post['recruit_regLevel'] . '/' . $folder;
 
                     $remoteUpload = new RemoteUpload();
-                    $result = $remoteUpload->upload($file, $subPath);
+                    $certificateUpload = $field === 'recruit_studentCertificate';
+                    $storageField = $certificateUpload ? 'recruit_copyAddress' : $field;
+                    $result = $remoteUpload->upload($file, $subPath, $certificateUpload ? student_certificate_filename($file) : null);
 
                     if ($result && $result['status'] === 'success') {
-                        $data_update[$field] = $result['filename'];
+                        $data_update[$storageField] = $result['filename'];
                         // Delete old file
-                        if (isset($original_student[$field]) && !empty($original_student[$field])) {
-                            $remoteUpload->delete($original_student[$field], $subPath);
+                        if (!empty($original_student[$storageField]) && (!$certificateUpload || is_student_certificate($original_student[$storageField]))) {
+                            if ($original_student[$storageField] !== $result['filename']) {
+                                $replacedDocuments[] = [$original_student[$storageField], $subPath];
+                            }
                         }
                     }
                 }
             }
 
+            if (in_array('recruit_studentCertificate', $file_fields_upload, true) && empty($data_update['recruit_copyAddress'])) {
+                return $this->response->setJSON(['status' => 'error', 'message' => 'อัปโหลดใบรับรองความเป็นนักเรียนไม่สำเร็จ']);
+            }
+            if ($isM1 && $needsBack !== $hadBack) {
+                if (empty($data_update['recruit_certificateEdu']) || ($needsBack && empty($data_update['recruit_certificateEduB']))) {
+                    return $this->response->setJSON(['status' => 'error', 'message' => 'อัปโหลดหลักฐานการศึกษาไม่สำเร็จ']);
+                }
+                if (!$needsBack) {
+                    $data_update['recruit_certificateEduB'] = '';
+                }
+            }
             $this->db->transBegin();
             $this->admissionModel->update($recruit_id, $data_update);
 
@@ -293,6 +337,9 @@ class UserControlAdmission extends BaseController
                 return $this->response->setJSON(['status' => 'error', 'message' => 'ไม่สามารถบันทึกข้อมูลได้! กรุณาตรวจสอบข้อมูลและลองใหม่อีกครั้ง']);
             } else {
                 $this->db->transCommit();
+                foreach ($replacedDocuments as [$filename, $path]) {
+                    $remoteUpload->delete($filename, $path);
+                }
                 return $this->response->setJSON([
                     'status' => 'success',
                     'message' => 'แก้ไขข้อมูลสำเร็จแล้ว กรุณารอการตรวจสอบอีกครั้ง',

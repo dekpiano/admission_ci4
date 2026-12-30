@@ -761,6 +761,214 @@
         margin-bottom: 0;
     }
 
+    .schedule-grand-card {
+        padding: 0;
+        overflow: hidden;
+        border: 1px solid rgba(226, 232, 240, .92);
+        background: #fff;
+        box-shadow: 0 24px 60px rgba(31, 41, 55, .11);
+    }
+
+    .schedule-grand-card .schedule-header {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin: 0;
+        padding: 1.45rem 1.55rem;
+        color: #fff;
+        background: linear-gradient(135deg, var(--primary-pink) 0%, var(--primary-blue) 100%);
+    }
+
+    .schedule-grand-card .schedule-header::after {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        width: 230px;
+        height: 230px;
+        top: -150px;
+        right: -70px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, .2);
+        box-shadow: 0 130px 0 -36px rgba(255, 255, 255, .1);
+    }
+
+    .schedule-header-icon {
+        flex: 0 0 54px;
+        width: 54px;
+        height: 54px;
+        display: grid;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, .5);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, .2);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 10px 24px rgba(40, 56, 86, .12);
+        font-size: 1.6rem;
+        backdrop-filter: blur(8px);
+    }
+
+    .schedule-header-copy { min-width: 0; flex: 1; }
+    .schedule-header-copy .section-title { margin: 0; color: #fff; font-size: clamp(1.1rem, 2vw, 1.4rem); }
+    .schedule-header-copy .section-title i { color: #fff; }
+    .schedule-header-copy .section-desc { margin: .32rem 0 0; color: rgba(255, 255, 255, .88); font-size: .8rem; }
+
+    .schedule-kicker {
+        display: inline-block;
+        margin-bottom: .25rem;
+        color: rgba(255, 255, 255, .9);
+        font-size: .65rem;
+        font-weight: 800;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+    }
+
+    .schedule-open-pill {
+        flex: 0 0 auto;
+        display: inline-flex;
+        align-items: center;
+        gap: .42rem;
+        padding: .52rem .72rem;
+        border: 1px solid rgba(255, 255, 255, .48);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .18);
+        color: #fff;
+        font-size: .7rem;
+        font-weight: 800;
+        white-space: nowrap;
+        backdrop-filter: blur(8px);
+    }
+
+    .schedule-open-pill i { font-size: .55rem; }
+    .schedule-grand-card .timeline-wrapper {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+        align-items: stretch;
+        gap: .9rem;
+        padding: 1.35rem 1.55rem 1.55rem;
+    }
+
+    .schedule-grand-card .timeline-item {
+        position: relative;
+        overflow: hidden;
+        min-width: 0;
+        margin: 0;
+        padding: 1rem;
+        border: 1px solid #e5ebf3;
+        border-radius: 19px;
+        background: linear-gradient(145deg, #fff 0%, #fbfcff 100%);
+        box-shadow: 0 8px 24px rgba(31, 41, 55, .055);
+        transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+
+    .schedule-grand-card .timeline-item:hover {
+        transform: translateY(-2px);
+        border-color: rgba(86, 204, 242, .55);
+        box-shadow: 0 14px 30px rgba(31, 41, 55, .1);
+    }
+
+    .schedule-grand-card .timeline-item.is-featured {
+        border-color: rgba(255, 107, 139, .45);
+        box-shadow: 0 12px 30px rgba(255, 107, 139, .12);
+    }
+
+    .schedule-grand-card .timeline-item.is-featured::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 auto;
+        height: 4px;
+        background: linear-gradient(90deg, var(--primary-pink), var(--primary-blue));
+    }
+
+    .schedule-grand-card .timeline-dot {
+        display: none;
+    }
+
+    .schedule-grand-card .timeline-date {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: .45rem;
+        margin-bottom: .5rem;
+        color: #26354d;
+        font-size: .78rem;
+    }
+
+    .schedule-level-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .35rem;
+        min-width: 0;
+    }
+
+    .schedule-level-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: .38rem .65rem;
+        border-radius: 999px;
+        background: #fff0f4 !important;
+        color: var(--primary-pink-dark) !important;
+        font-size: .67rem;
+        font-weight: 800;
+        border: 1px solid rgba(255, 107, 139, .24);
+        white-space: nowrap;
+    }
+
+    .schedule-level-badge:nth-child(even) {
+        border-color: rgba(86, 204, 242, .42);
+        background: #effbff !important;
+        color: var(--primary-blue-dark) !important;
+    }
+
+    .schedule-round-label {
+        padding: .32rem .58rem;
+        border-radius: 999px;
+        background: #f3f6fa;
+        color: #53647a;
+        font-size: .7rem;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .schedule-grand-card .timeline-event {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        gap: .45rem;
+        padding: .62rem .78rem;
+        border: 1px solid rgba(86, 204, 242, .24);
+        border-radius: 13px;
+        background: linear-gradient(105deg, rgba(255, 107, 139, .07), rgba(86, 204, 242, .1));
+        color: #172238;
+        font-size: .86rem;
+    }
+
+    .schedule-grand-card .timeline-desc {
+        display: block;
+        margin-top: .65rem !important;
+        line-height: 1.85;
+    }
+
+    .schedule-grand-card .timeline-desc strong {
+        color: #5f6f84;
+        font-size: .7rem;
+    }
+
+    @media (max-width: 576px) {
+        .schedule-grand-card .schedule-header { gap: .72rem; padding: 1.05rem .9rem; }
+        .schedule-header-icon { flex-basis: 44px; width: 44px; height: 44px; border-radius: 15px; font-size: 1.35rem; }
+        .schedule-header-copy .section-desc { font-size: .72rem; }
+        .schedule-open-pill { align-self: flex-start; padding: .45rem .58rem; font-size: .61rem; }
+        .schedule-grand-card .timeline-wrapper { grid-template-columns: minmax(0, 1fr); gap: .7rem; padding: 1rem .75rem 1.2rem; }
+        .schedule-grand-card .timeline-item { padding: .9rem; border-radius: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .schedule-grand-card .timeline-item { transition: none; }
+        .schedule-grand-card .timeline-item:hover { transform: none; }
+    }
+
     /* ============================================================
        STATS BAR & CONTACT
        ============================================================ */
@@ -1135,8 +1343,83 @@ if (!isset($openLevels)) {
         </a>
     </div>
 
+    <!-- 3. ADMISSION SCHEDULE -->
+    <div class="row g-4">
+<div class="col-12 mb-4">
+            <div class="timeline-card schedule-grand-card h-100 mb-0">
+                <div class="schedule-header">
+                    <div class="schedule-header-icon" aria-hidden="true"><i class='bx bx-calendar-star'></i></div>
+                    <div class="schedule-header-copy">
+                        <span class="schedule-kicker">ADMISSION JOURNEY · ปีการศึกษา <?= esc($currentYear) ?></span>
+                        <h3 class="section-title">กำหนดการรับสมัคร</h3>
+                        <p class="section-desc">กำหนดการแยกตามระดับชั้นและรอบรับสมัคร</p>
+                    </div>
+                    <span class="schedule-open-pill"><i class='bx bxs-circle'></i><?= $isActualOpen ? 'กำลังเปิดรับสมัคร' : 'กำหนดการประจำปี' ?></span>
+                </div>
+
+                <div class="timeline-wrapper mt-4">
+                    <?php if (!empty($schedules)): ?>
+                        <?php $idx = 0; foreach ($schedules as $sc): ?>
+                            <div class="timeline-item <?= ($idx === 0) ? 'is-featured' : '' ?>">
+                                <div class="timeline-dot <?= ($idx === 0) ? 'active' : '' ?>"></div>
+                                <?php
+                                $eligibleAnnounce = $sc->schedule_eligible_announce ?? '';
+                                $levelLabel = preg_replace('/^ม\.\s*/u', '', (string) ($sc->schedule_level ?? ''));
+                                $roundLabel = trim((string) ($sc->schedule_round ?? ''));
+                                if (!preg_match('/^รอบ/u', $roundLabel)) $roundLabel = 'รอบ ' . $roundLabel;
+                                ?>
+                                <div class="timeline-date">
+                                    <div class="schedule-level-list" aria-label="ระดับชั้นที่เปิดรับ">
+                                        <span class="schedule-level-badge">ม.<?= esc($levelLabel) ?></span>
+                                    </div>
+                                    <span class="schedule-round-label"><?= esc($roundLabel) ?></span>
+                                </div>
+                                <div class="timeline-event">
+                                    รับสมัคร: <?= $datethai->thai_date_short(strtotime($sc->schedule_recruit_start)) ?> - <?= $datethai->thai_date_short(strtotime($sc->schedule_recruit_end)) ?>
+                                </div>
+                                <p class="timeline-desc text-muted mt-1" style="font-size: 0.85rem;">
+                                    <?php if ($sc->schedule_exam): ?>
+                                        <strong>สอบ:</strong> <?= $datethai->thai_date_short(strtotime($sc->schedule_exam)) ?> <br>
+                                    <?php endif; ?>
+                                    <?php if (!empty($eligibleAnnounce)): ?>
+                                        <strong>ประกาศรายชื่อผู้มีสิทธิ์สอบ:</strong> <?= $datethai->thai_date_short(strtotime($eligibleAnnounce)) ?> <br>
+                                    <?php endif; ?>
+                                    <?php if ($sc->schedule_announce): ?>
+                                        <strong>ประกาศผล:</strong> <?= $datethai->thai_date_short(strtotime($sc->schedule_announce)) ?> <br>
+                                    <?php endif; ?>
+                                    <?php if ($sc->schedule_report): ?>
+                                        <strong>รายงานตัว:</strong> <?= $datethai->thai_date_short(strtotime($sc->schedule_report)) ?>
+                                    <?php endif; ?>
+                                </p>
+                            </div>
+                        <?php $idx++; endforeach; ?>
+                    <?php else: ?>
+                        <div class="timeline-item is-featured">
+                            <div class="timeline-dot active"></div>
+                            <div class="timeline-date">รับสมัครออนไลน์</div>
+                            <div class="timeline-event">เปิดรับสมัครผ่านระบบออนไลน์ตลอด 24 ชั่วโมง</div>
+                            <p class="timeline-desc">กรอกข้อมูลและแนบเอกสารให้ครบถ้วนก่อนวันปิดรับสมัคร</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-date">ประกาศรายชื่อและสอบคัดเลือก</div>
+                            <div class="timeline-event">ประกาศรายชื่อผู้มีสิทธิ์สอบ และดำเนินการสอบคัดเลือก</div>
+                            <p class="timeline-desc">ณ โรงเรียนสวนกุหลาบวิทยาลัย (จิรประวัติ) นครสวรรค์</p>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-dot"></div>
+                            <div class="timeline-date">รายงานตัวและมอบตัว</div>
+                            <div class="timeline-event">รายงานตัวและมอบตัวนักเรียนใหม่</div>
+                            <p class="timeline-desc">ตามวันเวลาที่โรงเรียนกำหนด</p>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ============================================================
-         3. 4-STEP APPLICATION GUIDE
+         4. 4-STEP APPLICATION GUIDE
          ============================================================ -->
     <div class="steps-card">
         <div class="section-header mb-3">
@@ -1179,8 +1462,79 @@ if (!isset($openLevels)) {
         </div>
     </div>
 
+    <!-- 5. STATS & CONTACT -->
+    <div class="row g-4">
+<div class="col-12 mb-4">
+            <!-- Stats -->
+            <div class="stats-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="text-white fw-bold mb-0 d-flex align-items-center" style="font-size: 1.05rem;">
+                        <i class='bx bx-pulse text-info me-2 fs-4'></i> สถิติผู้สมัครล่าสุด
+                    </h5>
+                    <span class="badge rounded-pill bg-danger text-white px-2 py-1 small fw-bold" style="font-size: 0.72rem;">LIVE</span>
+                </div>
+                <div class="row g-2 mb-3">
+                    <div class="col-6">
+                        <div class="stat-box-item">
+                            <div class="stat-val" style="color: #56ccf2;"><?= number_format($stats->total ?? 0) ?></div>
+                            <div class="stat-lbl text-white-50"><i class='bx bx-group me-1 text-info'></i>ผู้สมัครทั้งหมด</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="stat-box-item">
+                            <div class="stat-val" style="color: #4ade80;"><?= number_format($stats->pass ?? 0) ?></div>
+                            <div class="stat-lbl text-white-50"><i class='bx bx-check-circle me-1 text-success'></i>ผ่านการตรวจ</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="stat-box-item" style="border-left: 3px solid #ff6b8b;">
+                            <div class="stat-val" style="color: #ff6b8b;"><?= number_format($stats->m1 ?? 0) ?></div>
+                            <div class="stat-lbl text-white-50"><i class='bx bx-user me-1 text-danger'></i>ระดับชั้น ม.1</div>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="stat-box-item" style="border-left: 3px solid #56ccf2;">
+                            <div class="stat-val" style="color: #56ccf2;"><?= number_format($stats->m4 ?? 0) ?></div>
+                            <div class="stat-lbl text-white-50"><i class='bx bx-award me-1 text-primary'></i>ระดับชั้น ม.4</div>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="<?= site_url('new-admission/statistics') ?>" class="btn btn-outline-info text-white w-100 rounded-pill py-2 fw-bold d-flex align-items-center justify-content-center" style="font-size: 0.88rem; border-color: rgba(86, 204, 242, 0.5);">
+                    <i class='bx bx-bar-chart-alt-2 me-2'></i> ดูรายงานสถิติละเอียดทั้งหมด
+                </a>
+            </div>
+
+            <!-- Contact -->
+            <div class="contact-card">
+                <h5 class="fw-bold text-dark mb-3"><i class='bx bx-headphone text-primary me-2'></i> ช่องทางติดต่อสอบถาม</h5>
+
+                <a href="https://line.me/R/ti/p/<?= esc($contact_info['line_id'] ?? '@514kixba') ?>" target="_blank" class="contact-btn contact-btn-line">
+                    <i class='bx bxl-line fs-4'></i>
+                    <div>
+                        <div style="font-size: 0.95rem;">LINE Official Account</div>
+                        <small style="opacity: 0.9; font-weight: 400;"><?= esc($contact_info['line_id'] ?? '@514kixba') ?></small>
+                    </div>
+                </a>
+
+                <a href="tel:056009667" class="contact-btn contact-btn-phone">
+                    <i class='bx bx-phone-call fs-4 text-primary'></i>
+                    <div>
+                        <div style="font-size: 0.95rem;">โทรศัพท์ฝ่ายรับสมัคร</div>
+                        <small class="text-muted"><?= esc($contact_info['phone'] ?? '056-009-667') ?></small>
+                    </div>
+                </a>
+
+                <div class="mt-3 p-3 bg-light rounded-3 text-muted small">
+                    <i class='bx bx-time-five me-1 text-primary'></i> <strong>เวลาทำการ:</strong> <?= esc($contact_info['office_hours'] ?? 'จันทร์ - ศุกร์ 08:30 - 16:30 น.') ?><br>
+                    <i class='bx bx-map me-1 text-primary mt-1'></i> <?= esc($contact_info['school_name'] ?? 'โรงเรียนสวนกุหลาบวิทยาลัย (จิรประวัติ) นครสวรรค์') ?>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- ============================================================
-         4. QUOTA & COURSE EXPLORER
+         6. QUOTA & COURSE EXPLORER
          ============================================================ -->
     <div class="explorer-card">
         <div class="section-header">
@@ -1333,155 +1687,7 @@ if (!isset($openLevels)) {
         </div>
     </div>
 
-    <!-- ============================================================
-         5. SCHEDULE & TIMELINE + STATS & CONTACT (FULL WIDTH GRID)
-         ============================================================ -->
-    <div class="row g-4">
-        <div class="col-xxl-7 col-xl-7 col-lg-6 mb-4">
-            <div class="timeline-card h-100 mb-0">
-                <div class="section-header">
-                    <h3 class="section-title"><i class='bx bx-calendar-event'></i> กำหนดการรับสมัคร</h3>
-                    <p class="section-desc">ไทม์ไลน์และกำหนดการที่สำคัญของการรับสมัคร</p>
-                </div>
 
-                <div class="timeline-wrapper mt-4">
-                    <?php if (!empty($schedules)): ?>
-                        <?php 
-                        $groupedSchedules = [];
-                        foreach ($schedules as $sc) {
-                            $eligibleAnnounce = $sc->schedule_eligible_announce ?? '';
-                            $hash = md5($sc->schedule_round . $sc->schedule_recruit_start . $sc->schedule_recruit_end . $sc->schedule_exam . $eligibleAnnounce . $sc->schedule_announce . $sc->schedule_report);
-                            if (!isset($groupedSchedules[$hash])) {
-                                $sc->levels = [$sc->schedule_level];
-                                $groupedSchedules[$hash] = $sc;
-                            } else {
-                                if (!in_array($sc->schedule_level, $groupedSchedules[$hash]->levels)) {
-                                    $groupedSchedules[$hash]->levels[] = $sc->schedule_level;
-                                }
-                            }
-                        }
-                        $idx = 0;
-                        ?>
-                        <?php foreach ($groupedSchedules as $hash => $sc): ?>
-                            <div class="timeline-item">
-                                <div class="timeline-dot <?= ($idx === 0) ? 'active' : '' ?>"></div>
-                                <div class="timeline-date">
-                                    <span class="badge bg-primary text-white me-1">ม.<?= esc(implode(', ม.', $sc->levels)) ?></span> รอบ <?= esc($sc->schedule_round) ?>
-                                </div>
-                                <div class="timeline-event">
-                                    รับสมัคร: <?= $datethai->thai_date_short(strtotime($sc->schedule_recruit_start)) ?> - <?= $datethai->thai_date_short(strtotime($sc->schedule_recruit_end)) ?>
-                                </div>
-                                <p class="timeline-desc text-muted mt-1" style="font-size: 0.85rem;">
-                                    <?php if ($sc->schedule_exam): ?>
-                                        <strong>สอบ:</strong> <?= $datethai->thai_date_short(strtotime($sc->schedule_exam)) ?> <br>
-                                    <?php endif; ?>
-                                    <?php if (!empty($eligibleAnnounce)): ?>
-                                        <strong>ประกาศรายชื่อผู้มีสิทธิ์สอบ:</strong> <?= $datethai->thai_date_short(strtotime($eligibleAnnounce)) ?> <br>
-                                    <?php endif; ?>
-                                    <?php if ($sc->schedule_announce): ?>
-                                        <strong>ประกาศผล:</strong> <?= $datethai->thai_date_short(strtotime($sc->schedule_announce)) ?> <br>
-                                    <?php endif; ?>
-                                    <?php if ($sc->schedule_report): ?>
-                                        <strong>รายงานตัว:</strong> <?= $datethai->thai_date_short(strtotime($sc->schedule_report)) ?>
-                                    <?php endif; ?>
-                                </p>
-                            </div>
-                        <?php $idx++; endforeach; ?>
-                    <?php else: ?>
-                        <div class="timeline-item">
-                            <div class="timeline-dot active"></div>
-                            <div class="timeline-date">รับสมัครออนไลน์</div>
-                            <div class="timeline-event">เปิดรับสมัครผ่านระบบออนไลน์ตลอด 24 ชั่วโมง</div>
-                            <p class="timeline-desc">กรอกข้อมูลและแนบเอกสารให้ครบถ้วนก่อนวันปิดรับสมัคร</p>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-date">ประกาศรายชื่อและสอบคัดเลือก</div>
-                            <div class="timeline-event">ประกาศรายชื่อผู้มีสิทธิ์สอบ และดำเนินการสอบคัดเลือก</div>
-                            <p class="timeline-desc">ณ โรงเรียนสวนกุหลาบวิทยาลัย (จิรประวัติ) นครสวรรค์</p>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-dot"></div>
-                            <div class="timeline-date">รายงานตัวและมอบตัว</div>
-                            <div class="timeline-event">รายงานตัวและมอบตัวนักเรียนใหม่</div>
-                            <p class="timeline-desc">ตามวันเวลาที่โรงเรียนกำหนด</p>
-                        </div>
-                    <?php endif; ?>
-                </div>
-            </div>
-        </div>
-
-        <!-- ============================================================
-             6. STATS COUNTER & CONTACT
-             ============================================================ -->
-        <div class="col-xxl-5 col-xl-5 col-lg-6 mb-4">
-            <!-- Stats -->
-            <div class="stats-card">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="text-white fw-bold mb-0 d-flex align-items-center" style="font-size: 1.05rem;">
-                        <i class='bx bx-pulse text-info me-2 fs-4'></i> สถิติผู้สมัครล่าสุด
-                    </h5>
-                    <span class="badge rounded-pill bg-danger text-white px-2 py-1 small fw-bold" style="font-size: 0.72rem;">LIVE</span>
-                </div>
-                <div class="row g-2 mb-3">
-                    <div class="col-6">
-                        <div class="stat-box-item">
-                            <div class="stat-val" style="color: #56ccf2;"><?= number_format($stats->total ?? 0) ?></div>
-                            <div class="stat-lbl text-white-50"><i class='bx bx-group me-1 text-info'></i>ผู้สมัครทั้งหมด</div>
-                        </div>
-                    </div>
-                    <div class="col-6">
-                        <div class="stat-box-item">
-                            <div class="stat-val" style="color: #4ade80;"><?= number_format($stats->pass ?? 0) ?></div>
-                            <div class="stat-lbl text-white-50"><i class='bx bx-check-circle me-1 text-success'></i>ผ่านการตรวจ</div>
-                        </div>
-                    </div>
-                    <div class="col-6">
-                        <div class="stat-box-item" style="border-left: 3px solid #ff6b8b;">
-                            <div class="stat-val" style="color: #ff6b8b;"><?= number_format($stats->m1 ?? 0) ?></div>
-                            <div class="stat-lbl text-white-50"><i class='bx bx-user me-1 text-danger'></i>ระดับชั้น ม.1</div>
-                        </div>
-                    </div>
-                    <div class="col-6">
-                        <div class="stat-box-item" style="border-left: 3px solid #56ccf2;">
-                            <div class="stat-val" style="color: #56ccf2;"><?= number_format($stats->m4 ?? 0) ?></div>
-                            <div class="stat-lbl text-white-50"><i class='bx bx-award me-1 text-primary'></i>ระดับชั้น ม.4</div>
-                        </div>
-                    </div>
-                </div>
-
-                <a href="<?= site_url('new-admission/statistics') ?>" class="btn btn-outline-info text-white w-100 rounded-pill py-2 fw-bold d-flex align-items-center justify-content-center" style="font-size: 0.88rem; border-color: rgba(86, 204, 242, 0.5);">
-                    <i class='bx bx-bar-chart-alt-2 me-2'></i> ดูรายงานสถิติละเอียดทั้งหมด
-                </a>
-            </div>
-
-            <!-- Contact -->
-            <div class="contact-card">
-                <h5 class="fw-bold text-dark mb-3"><i class='bx bx-headphone text-primary me-2'></i> ช่องทางติดต่อสอบถาม</h5>
-                
-                <a href="https://line.me/R/ti/p/<?= esc($contact_info['line_id'] ?? '@514kixba') ?>" target="_blank" class="contact-btn contact-btn-line">
-                    <i class='bx bxl-line fs-4'></i>
-                    <div>
-                        <div style="font-size: 0.95rem;">LINE Official Account</div>
-                        <small style="opacity: 0.9; font-weight: 400;"><?= esc($contact_info['line_id'] ?? '@514kixba') ?></small>
-                    </div>
-                </a>
-
-                <a href="tel:056009667" class="contact-btn contact-btn-phone">
-                    <i class='bx bx-phone-call fs-4 text-primary'></i>
-                    <div>
-                        <div style="font-size: 0.95rem;">โทรศัพท์ฝ่ายรับสมัคร</div>
-                        <small class="text-muted"><?= esc($contact_info['phone'] ?? '056-009-667') ?></small>
-                    </div>
-                </a>
-
-                <div class="mt-3 p-3 bg-light rounded-3 text-muted small">
-                    <i class='bx bx-time-five me-1 text-primary'></i> <strong>เวลาทำการ:</strong> <?= esc($contact_info['office_hours'] ?? 'จันทร์ - ศุกร์ 08:30 - 16:30 น.') ?><br>
-                    <i class='bx bx-map me-1 text-primary mt-1'></i> <?= esc($contact_info['school_name'] ?? 'โรงเรียนสวนกุหลาบวิทยาลัย (จิรประวัติ) นครสวรรค์') ?>
-                </div>
-            </div>
-        </div>
-    </div>
 
 </div>
 
@@ -1491,7 +1697,7 @@ if (!isset($openLevels)) {
 <?= $this->section('scripts') ?>
 <script>
     // Target DateTime for countdown
-    const targetDateStr = '<?= $isOpen ? $closeDateTime : $openDateTime ?>';
+    const targetDateStr = '<?= $isActualOpen ? $closeDateTime : $openDateTime ?>';
     let targetDate = targetDateStr ? new Date(targetDateStr.replace(/-/g, '/')).getTime() : null;
 
     function updateCountdown() {

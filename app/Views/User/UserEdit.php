@@ -626,10 +626,18 @@
 
                         <div class="row">
 
-                            <div class="col-md-6 mb-3">
-                                <label for="recruit_certificateEdu" class="form-label">ปพ.1 (หน้า)
+                            <?php
+                            $educationLabel = (string) $level === '1' ? 'หลักฐานการศึกษา' : 'ปพ.1 (หน้า)';
+                            ?>
+                            <div class="col-12 mb-4">
+                                <label for="recruit_certificateEdu" class="form-label d-block"><?= esc($educationLabel) ?>
                                     <?= empty($student['recruit_certificateEdu']) ? '<span class="text-danger">*</span>' : '' ?></label>
-                                <input class="form-control" type="file" id="recruit_certificateEdu"
+                                <?php if ((string) $level === '1'): ?>
+                                    <div class="small text-muted mb-2">ปพ.7 หรือใบรับรองผลการเรียน: เลือก 1 ไฟล์<br>ปพ.1: เลือกพร้อมกัน 2 ไฟล์ (ด้านหน้าและด้านหลัง)</div>
+                                    <div id="educationSelection" class="text-center" aria-live="polite"></div>
+                                <?php endif; ?>
+                                <?= view('User/DocumentExample', ['kind' => (string) $level === '1' ? 'choice' : 'front']) ?>
+                                <input class="form-control" type="file" id="recruit_certificateEdu" <?= (string) $level === '1' ? 'multiple' : '' ?>
                                     name="recruit_certificateEdu" accept=".jpg,.jpeg,.png"
                                     <?= empty($student['recruit_certificateEdu']) ? 'required' : '' ?>
                                     onchange="previewImage(this, 'preview_certificate')">
@@ -640,11 +648,11 @@
                                         $file_extension = pathinfo($student['recruit_certificateEdu'], PATHINFO_EXTENSION);
                                         ?>
                                         <?php if (in_array(strtolower($file_extension), ['jpg', 'jpeg', 'png', 'gif'])): ?>
-                                            <img id="preview_certificate" src="<?= $file_path ?>" alt="ตัวอย่าง ปพ.1 (หน้า)"
+                                            <img id="preview_certificate" src="<?= $file_path ?>" alt="ตัวอย่าง <?= esc($educationLabel) ?>"
                                                 class="img-thumbnail" style="max-height: 200px;">
                                         <?php endif; ?>
                                     <?php else: ?>
-                                        <img id="preview_certificate" src="#" alt="ตัวอย่าง ปพ.1 (หน้า)"
+                                        <img id="preview_certificate" src="#" alt="ตัวอย่าง <?= esc($educationLabel) ?>"
                                             class="img-thumbnail d-none" style="max-height: 200px;">
                                     <?php endif; ?>
                                     <p id="preview_certificate_name"
@@ -652,10 +660,11 @@
                                     </p>
                                 </div>
                             </div>
-                            <div class="col-md-6 mb-3">
-                                <label for="recruit_certificateEduB" class="form-label">ปพ.1 (หลัง)
+                            <div class="col-12 mb-4" id="educationBack" <?= (string) $level === '1' ? 'hidden' : '' ?>>
+                                <label for="recruit_certificateEduB" class="form-label d-block">ปพ.1 (หลัง)
                                     <?= empty($student['recruit_certificateEduB']) ? '<span class="text-danger">*</span>' : '' ?></label>
-                                <input class="form-control" type="file" id="recruit_certificateEduB"
+                                <?= view('User/DocumentExample', ['kind' => 'back']) ?>
+                                <input class="form-control" type="file" id="recruit_certificateEduB" <?= (string) $level === '1' ? 'disabled' : '' ?>
                                     name="recruit_certificateEduB" accept=".jpg,.jpeg,.png"
                                     <?= empty($student['recruit_certificateEduB']) ? 'required' : '' ?>
                                     onchange="previewImage(this, 'preview_certificateB')">
@@ -679,9 +688,14 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-6 mb-3">
-                                <label for="recruit_copyidCard" class="form-label">สำเนาบัตรประชาชน
+
+                            <?php if ((string) $level === '4'): ?>
+                                <?= view('User/StudentCertificate', ['filename' => is_student_certificate($student['recruit_copyAddress'] ?? null) ? $student['recruit_copyAddress'] : null]) ?>
+                            <?php endif; ?>
+                            <div class="col-12 mb-4">
+                                <label for="recruit_copyidCard" class="form-label d-block">รูปถ่ายบัตรประชาชนตัวจริงของนักเรียน (ไม่ใช้สำเนา)
                                     <?= empty($student['recruit_copyidCard']) ? '<span class="text-danger">*</span>' : '' ?></label>
+                                <?= view('User/DocumentExample', ['kind' => 'card']) ?>
                                 <input class="form-control" type="file" id="recruit_copyidCard"
                                     name="recruit_copyidCard" accept=".jpg,.jpeg,.png"
                                     <?= empty($student['recruit_copyidCard']) ? 'required' : '' ?>

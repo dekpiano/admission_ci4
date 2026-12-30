@@ -941,6 +941,24 @@
            EDGE-TO-EDGE NATIVE MOBILE APP FEEL (< 576px)
            ============================================================ */
         @media (max-width: 576px) {
+            /* Keep mobile scrolling available without rendering browser scrollbars. */
+            html.mobile-content-fits,
+            html.mobile-content-fits body {
+                overflow-y: hidden !important;
+            }
+
+            html,
+            body {
+                scrollbar-width: none;
+                -ms-overflow-style: none;
+            }
+
+            html::-webkit-scrollbar,
+            body::-webkit-scrollbar {
+                display: none;
+                width: 0;
+                height: 0;
+            }
 
             .layout-page,
             .content-wrapper {
@@ -1305,30 +1323,6 @@
                     </div>
                     <!-- / Content -->
 
-                    <!-- Modern School Footer -->
-                    <footer class="content-footer footer bg-footer-theme">
-                        <div
-                            class="container-xxl d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 py-3">
-                            <div class="d-flex align-items-center">
-                                <img src="https://skj.ac.th/uploads/logoSchool/LogoSKJ_4.png" alt="SKJ Logo" width="28"
-                                    height="28" class="me-2 rounded-circle">
-                                <div>
-                                    <span class="fw-bold text-dark"
-                                        style="font-size: 0.88rem;">โรงเรียนสวนกุหลาบวิทยาลัย (จิรประวัติ)
-                                        นครสวรรค์</span>
-                                    <small class="d-block text-muted"
-                                        style="font-size: 0.72rem;">สังกัดองค์การบริหารส่วนจังหวัดนครสวรรค์</small>
-                                </div>
-                            </div>
-                            <div class="text-center text-md-end text-muted small" style="font-size: 0.76rem;">
-                                <div>ระบบรับสมัครนักเรียนออนไลน์ &copy; <?= date('Y') + 543 ?></div>
-                                <div class="text-muted opacity-75">Suankularb Wittayalai (Jiraprawat) Nakhonsawan School
-                                </div>
-                            </div>
-                        </div>
-                    </footer>
-                    <!-- / Footer -->
-
                     <div class="content-backdrop fade"></div>
                 </div>
                 <!-- Content wrapper -->
@@ -1510,6 +1504,41 @@
                 });
             });
         });
+    </script>
+    <script>
+        (() => {
+            const updateMobilePageScroll = () => {
+                const root = document.documentElement;
+                const isMobile = window.matchMedia('(max-width: 576px)').matches;
+                const content = document.querySelector('.content-wrapper > .container-xxl');
+                const bottomBar = document.querySelector('.mobile-bottom-bar');
+
+                if (!isMobile || !content || !bottomBar) {
+                    root.classList.remove('mobile-content-fits');
+                    return;
+                }
+
+                const availableBottom = bottomBar.getBoundingClientRect().top;
+                const children = Array.from(content.children).filter(child => {
+                    const style = window.getComputedStyle(child);
+                    return style.display !== 'none' && style.visibility !== 'hidden' && child.getClientRects().length > 0;
+                });
+                const contentFits = children.length > 0 && children.every(child => {
+                    const rect = child.getBoundingClientRect();
+                    return rect.top >= 0 && rect.bottom <= availableBottom;
+                });
+
+                root.classList.toggle('mobile-content-fits', contentFits);
+            };
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', updateMobilePageScroll, { once: true });
+            } else {
+                updateMobilePageScroll();
+            }
+            window.addEventListener('resize', updateMobilePageScroll, { passive: true });
+            window.addEventListener('orientationchange', updateMobilePageScroll, { passive: true });
+        })();
     </script>
     <script>
         // Global SweetAlert2 Level Choice function

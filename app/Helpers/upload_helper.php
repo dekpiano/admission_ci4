@@ -1,5 +1,15 @@
 <?php
 
+function student_certificate_filename($file): string
+{
+    return 'student_cert_' . bin2hex(random_bytes(12)) . '.' . $file->guessExtension();
+}
+
+function is_student_certificate(?string $filename): bool
+{
+    return str_starts_with($filename ?? '', 'student_cert_');
+}
+
 if (!function_exists('format_id_card')) {
     /**
      * Format Thai Citizen ID (x-xxxx-xxxxx-xx-x)

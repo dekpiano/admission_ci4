@@ -420,6 +420,9 @@ class AdminControlLocalSync extends BaseController
 
         // อัปเดต tb_recruitstudent สำหรับทุก column ที่เกี่ยวข้อง
         $columns = ['recruit_img', 'recruit_certificateEdu', 'recruit_certificateEduB', 'recruit_copyidCard'];
+        if ($this->db->fieldExists('recruit_copyAddress', 'tb_recruitstudent')) {
+            $columns[] = 'recruit_copyAddress';
+        }
 
         foreach ($columns as $column) {
             // หา record ที่มี filename นี้

@@ -127,6 +127,36 @@ class AdmissionModel extends Model
         return $this->select('recruit_id')->orderBy('recruit_id', 'DESC')->get()->getRow();
     }
 
+    public function insertApplicantOnce(array $data)
+    {
+        // Serialize concurrent submissions of the same card across browser sessions.
+        $key = 'admission:'.$data['recruit_year'].':'.str_replace('-', '', $data['recruit_idCard']);
+        if ((int)$this->db->query('SELECT GET_LOCK(?, 5) AS acquired', [$key])->getRow()->acquired !== 1) {
+            return false;
+        }
+        try {
+            if ($this->isIdCardRegistered($data['recruit_idCard'], $data['recruit_year'])) {
+                return false;
+            }
+            return $this->skipValidation(true)->insert($data);
+        } finally {
+            $this->db->query('SELECT RELEASE_LOCK(?)', [$key]);
+        }
+    }
+
+    public function legacyStudents(string $card): array
+    {
+        return $this->db->table('skjacth_personnel.tb_students')
+            ->whereIn('stu_iden', [$card, \format_id_card($card)])->get()->getResultArray();
+    }
+
+    public function legacyParents(string $card): array
+    {
+        return $this->db->table('skjacth_personnel.tb_parent')
+            ->select('par_relationKey, par_firstName, par_lastName, par_career')
+            ->whereIn('par_stuID', [$card, \format_id_card($card)])->get()->getResultArray();
+    }
+
     public function checkIdCard($idCard)
     {
         $year = $this->getOpenYear()->openyear_year;

@@ -7,6 +7,7 @@ use App\Models\AdmissionModel;
 use App\Libraries\Timeago;
 use App\Libraries\Datethai;
 use App\Libraries\RemoteUpload;
+use App\Libraries\LegacyApplicant;
 
 class UserControlNewAdmission extends BaseController
 {
@@ -158,8 +159,12 @@ class UserControlNewAdmission extends BaseController
 
     public function check_id_card()
     {
-        $idCard = $this->request->getPost('recruit_idCard');
+        $idCard = LegacyApplicant::card($this->request->getPost('recruit_idCard'));
         $level = $this->request->getPost('level');
+        if (!is_string($level) || !in_array($level, array_map('strval', $this->getOpenLevels()), true)) {
+            return redirect()->back()->with('error', 'ระดับชั้นไม่ถูกต้อง');
+        }
+        $this->session->remove(['pre_check_idCard_'.$level, 'legacy_'.$level, 'pre_check_idCard']);
 
         // Basic Validation
         if (empty($idCard)) {
@@ -173,10 +178,17 @@ class UserControlNewAdmission extends BaseController
             return redirect()->back()->with('error', 'เลขบัตรประชาชนนี้ได้ทำการสมัครไปแล้ว');
         }
 
-        // Pass ID card to the registration form (via session or view data)
+        $students = $this->admissionModel->legacyStudents($idCard);
+        if (LegacyApplicant::active($students)) {
+            return redirect()->back()->with('error', 'นักเรียนที่กำลังศึกษาอยู่ไม่สามารถสมัครได้');
+        }
+        if ($students) {
+            $defaults = LegacyApplicant::defaults($students, $this->admissionModel->legacyParents($idCard));
+            $this->session->set('legacy_'.$level, $defaults);
+        }
+        $idCard = \format_id_card($idCard);
         // Store in level-specific session so page reload doesn't lose it
         $this->session->set('pre_check_idCard_' . $level, $idCard);
-        $this->session->setFlashdata('pre_check_idCard', $idCard);
 
         return redirect()->to(base_url('new-admission/register/' . $level));
     }
@@ -198,7 +210,8 @@ class UserControlNewAdmission extends BaseController
         }
 
         // Check if ID Card is passed from pre-check or saved in session
-        $preCheckIdCard = $this->session->get('pre_check_idCard_' . $level) ?? $this->session->getFlashdata('pre_check_idCard');
+        $preCheckIdCard = $this->session->get('pre_check_idCard_' . $level);
+        $data['legacy'] = $this->session->get('legacy_'.$level) ?? [];
 
         // If no ID Card in session (direct access), redirect to pre-check
         if (!$preCheckIdCard) {
@@ -356,6 +369,13 @@ class UserControlNewAdmission extends BaseController
         }
 
         $post = $this->request->getPost();
+        $level = $post['recruit_regLevel'] ?? null;
+        $card = LegacyApplicant::card($post['recruit_idCard'] ?? null);
+        if (!$card || !is_string($level) || !in_array($level, array_map('strval', $this->getOpenLevels()), true)
+            || $card !== LegacyApplicant::card($this->session->get('pre_check_idCard_'.$level))) {
+            return $this->response->setJSON(['status'=>'error', 'message'=>'กรุณาตรวจสอบเลขบัตรประชาชนอีกครั้ง']);
+        }
+        $post['recruit_idCard'] = \format_id_card($card);
 
         // CAPTCHA Validation
         $captchaAnswer = $this->session->get('captcha_answer');
@@ -436,6 +456,10 @@ class UserControlNewAdmission extends BaseController
                 'status' => 'error',
                 'message' => 'เลขบัตรประชาชนนี้ได้ทำการสมัครไปแล้ว กรุณาตรวจสอบสถานะ'
             ]);
+        }
+
+        if (LegacyApplicant::active($this->admissionModel->legacyStudents($card))) {
+            return $this->response->setJSON(['status'=>'error', 'message'=>'นักเรียนที่กำลังศึกษาอยู่ไม่สามารถสมัครได้']);
         }
 
         // Global Encoding Fix & Input Sanitization
@@ -540,6 +564,9 @@ class UserControlNewAdmission extends BaseController
             'recruit_statusSurrender' => '',
             'recruit_StatusQuiz' => 'รอเข้าสอบ',
             'recruit_certificateAbility' => '',
+            // This column is NOT NULL in the live database even when applicants
+            // submit a single certificate (ปพ.7/ใบรับรองผลการเรียน).
+            'recruit_certificateEduB' => '',
             'recruit_userUpdate' => ''
         ];
 
@@ -548,22 +575,32 @@ class UserControlNewAdmission extends BaseController
         }
 
         // Handle Files
-        $file_fields = ['recruit_img', 'recruit_certificateEdu', 'recruit_certificateEduB', 'recruit_copyidCard'];
         $folder_map = [
             'recruit_img' => 'img',
             'recruit_certificateEdu' => 'certificate',
+            'recruit_studentCertificate' => 'copyAddress',
             'recruit_certificateEduB' => 'certificateB', // Fixed to match admin delete logic
             'recruit_copyidCard' => 'copyidCard'
         ];
 
         // Server-side validation for mandatory files
         $core_files = [
-            'recruit_certificateEdu' => 'ปพ.1 (หน้า)',
-            'recruit_certificateEduB' => 'ปพ.1 (หลัง)',
-            'recruit_copyidCard' => 'สำเนาบัตรประชาชน'
+            'recruit_certificateEdu' => (string) $post['recruit_regLevel'] === '1' ? 'ปพ.1 หรือ ปพ.7 หรือใบรับรองผลการเรียน (เลือกแนบ 1 รายการ)' : 'ปพ.1 (หน้า)',
+            'recruit_copyidCard' => 'รูปถ่ายบัตรประชาชนตัวจริงของนักเรียน (ไม่ใช้สำเนา)'
         ];
+        if ((string) $post['recruit_regLevel'] !== '1' || ($post['educationType'] ?? '') === 'pp1') {
+            $core_files['recruit_certificateEdu'] = 'ปพ.1 (หน้า)';
+            $core_files['recruit_certificateEduB'] = 'ปพ.1 (หลัง)';
+        }
+        if ((string) $post['recruit_regLevel'] === '4') {
+            $core_files['recruit_studentCertificate'] = 'ใบรับรองความเป็นนักเรียน';
+        }
+        $file_fields = array_merge(['recruit_img'], array_keys($core_files));
         foreach ($core_files as $cf => $label) {
             $f = $this->request->getFile($cf);
+            if ($cf === 'recruit_studentCertificate' && $f?->isValid() && !in_array($f->getMimeType(), ['image/jpeg', 'image/png'], true)) {
+                return $this->response->setJSON(['status' => 'error', 'message' => 'กรุณาแนบใบรับรองความเป็นนักเรียนเป็นภาพ JPG หรือ PNG']);
+            }
             if (!$f || !$f->isValid()) {
                 $reason = 'ไม่พบไฟล์หรือไฟล์ไม่ถูกต้อง';
                 if ($f) {
@@ -625,10 +662,12 @@ class UserControlNewAdmission extends BaseController
                 $subPath = 'admission/recruitstudent/m' . $post['recruit_regLevel'] . '/' . $folder;
 
                 $remoteUpload = new RemoteUpload();
-                $result = $remoteUpload->upload($file, $subPath);
+                $certificateUpload = $field === 'recruit_studentCertificate';
+                $storageField = $certificateUpload ? 'recruit_copyAddress' : $field;
+                $result = $remoteUpload->upload($file, $subPath, $certificateUpload ? student_certificate_filename($file) : null);
 
                 if ($result && $result['status'] === 'success') {
-                    $data_insert[$field] = $result['filename'];
+                    $data_insert[$storageField] = $result['filename'];
                     $uploadedFiles[] = ['path' => $subPath, 'file' => $result['filename']];
                 } else {
                     // Rollback previous uploads? For now just return error
@@ -663,7 +702,7 @@ class UserControlNewAdmission extends BaseController
             }
 
             // Disable validation to see if it's the cause
-            $inserted = $this->admissionModel->skipValidation(true)->insert($data_insert);
+            $inserted = $this->admissionModel->insertApplicantOnce($data_insert);
 
             if (!$inserted) {
                 $error = $this->db->error();
@@ -701,6 +740,7 @@ class UserControlNewAdmission extends BaseController
             // Clear persistent pre-check sessions
             $regLevel = $data_insert['recruit_regLevel'] ?? $level ?? '1';
             $this->session->remove('pre_check_idCard_' . $regLevel);
+            $this->session->remove('legacy_'.$regLevel);
             $this->session->remove('pre_check_idCard');
 
             return $this->response->setJSON([

@@ -140,6 +140,15 @@ $isSport = (
                         <span class="fw-semibold text-dark">
                             <?= esc($recruit['recruit_address'] ?? "เลขที่ {$recruit['recruit_homeNumber']} หมู่ {$recruit['recruit_homeGroup']} ต.{$recruit['recruit_homeSubdistrict']} อ.{$recruit['recruit_homedistrict']} จ.{$recruit['recruit_homeProvince']} {$recruit['recruit_homePostcode']}") ?>
                         </span>
+                        <div class="small text-muted mt-1">
+                            บ้านเลขที่ <?= esc($recruit['recruit_homeNumber'] ?? '-') ?>
+                            หมู่ <?= esc($recruit['recruit_homeGroup'] ?? '-') ?>
+                            ถนน <?= esc($recruit['recruit_homeRoad'] ?? '-') ?>
+                            ตำบล <?= esc($recruit['recruit_homeSubdistrict'] ?? '-') ?>
+                            อำเภอ <?= esc($recruit['recruit_homedistrict'] ?? '-') ?>
+                            จังหวัด <?= esc($recruit['recruit_homeProvince'] ?? '-') ?>
+                            รหัสไปรษณีย์ <?= esc($recruit['recruit_homePostcode'] ?? '-') ?>
+                        </div>
                     </div>
                 </div>
                 <?php if ($isSport): ?>
@@ -300,6 +309,40 @@ $isSport = (
                         </div>
                         <?php if (!empty($copyIdUrl)): ?>
                             <a href="<?= $copyIdUrl ?>" target="_blank" class="btn btn-xs btn-outline-primary w-100 py-1" style="font-size: 0.72rem;">
+                                <i class="bx bx-show me-1"></i>เปิดดูไฟล์
+                            </a>
+                        <?php endif; ?>
+                    </div>
+                </div>
+                <?php
+                $copyAddressIsCertificate = (int) $regLevel === 4
+                    && is_student_certificate($recruit['recruit_copyAddress'] ?? null);
+                $copyAddressLabel = $copyAddressIsCertificate
+                    ? 'ใบรับรองความเป็นนักเรียน'
+                    : 'สำเนาทะเบียนบ้าน';
+                ?>
+                <div class="col-6 col-md-4">
+                    <div class="p-2 rounded-3 border text-center h-100 d-flex flex-column justify-content-between <?= !empty($copyAddressUrl) ? 'bg-white shadow-sm' : 'bg-light' ?>">
+                        <div>
+                            <span class="fw-semibold d-block small mb-1"><?= esc($copyAddressLabel) ?></span>
+                            <?php if (!empty($copyAddressUrl)): ?>
+                                <a href="<?= esc($copyAddressUrl, 'attr') ?>" target="_blank" rel="noopener" class="d-block position-relative rounded overflow-hidden mb-1" style="height:100px;background:#f8fafc;">
+                                    <?php if (preg_match('/\.(jpg|jpeg|png|webp|gif)$/i', $recruit['recruit_copyAddress'])): ?>
+                                        <img src="<?= esc($copyAddressUrl, 'attr') ?>" class="w-100 h-100 object-fit-cover" alt="<?= esc($copyAddressLabel, 'attr') ?>">
+                                    <?php else: ?>
+                                        <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center text-danger">
+                                            <i class="bx bxs-file-pdf fs-1"></i><span style="font-size:.68rem;">PDF</span>
+                                        </div>
+                                    <?php endif; ?>
+                                </a>
+                            <?php else: ?>
+                                <div class="rounded d-flex flex-column align-items-center justify-content-center text-muted mb-1" style="height:100px;background:#f1f5f9;">
+                                    <i class="bx bx-x-circle fs-3"></i><span style="font-size:.72rem;">ไม่มีไฟล์</span>
+                                </div>
+                            <?php endif; ?>
+                        </div>
+                        <?php if (!empty($copyAddressUrl)): ?>
+                            <a href="<?= esc($copyAddressUrl, 'attr') ?>" target="_blank" rel="noopener" class="btn btn-xs btn-outline-primary w-100 py-1" style="font-size:.72rem;">
                                 <i class="bx bx-show me-1"></i>เปิดดูไฟล์
                             </a>
                         <?php endif; ?>

@@ -6,6 +6,16 @@ $defaultAvatar = base_url('sneat-assets/img/avatars/1.png');
 $certEduUrl = !empty($recruit['recruit_certificateEdu']) ? get_recruit_file_url($recruit['recruit_certificateEdu'], $regLevel, 'certificate') : '';
 $certEduBUrl = !empty($recruit['recruit_certificateEduB']) ? get_recruit_file_url($recruit['recruit_certificateEduB'], $regLevel, 'certificateB') : '';
 $copyIdUrl = !empty($recruit['recruit_copyidCard']) ? get_recruit_file_url($recruit['recruit_copyidCard'], $regLevel, 'copyidCard') : '';
+$copyAddressUrl = !empty($recruit['recruit_copyAddress']) ? get_recruit_file_url($recruit['recruit_copyAddress'], $regLevel, 'copyAddress') : '';
+$copyAddressLabel = (int) $regLevel === 4 && is_student_certificate($recruit['recruit_copyAddress'] ?? null)
+    ? 'ใบรับรองความเป็นนักเรียน'
+    : 'สำเนาทะเบียนบ้าน';
+$existingDocuments = [
+    ['field' => 'recruit_certificateEdu', 'label' => 'ปพ.1 ด้านหน้า', 'filename' => $recruit['recruit_certificateEdu'] ?? '', 'url' => $certEduUrl],
+    ['field' => 'recruit_certificateEduB', 'label' => 'ปพ.1 ด้านหลัง', 'filename' => $recruit['recruit_certificateEduB'] ?? '', 'url' => $certEduBUrl],
+    ['field' => 'recruit_copyidCard', 'label' => 'รูปถ่ายบัตรประชาชนตัวจริง', 'filename' => $recruit['recruit_copyidCard'] ?? '', 'url' => $copyIdUrl],
+    ['field' => 'recruit_copyAddress', 'label' => $copyAddressLabel, 'filename' => $recruit['recruit_copyAddress'] ?? '', 'url' => $copyAddressUrl],
+];
 ?>
 
 <form id="quickEditForm" enctype="multipart/form-data">
@@ -313,41 +323,46 @@ $copyIdUrl = !empty($recruit['recruit_copyidCard']) ? get_recruit_file_url($recr
                     <!-- Avatar Upload -->
                     <div class="col-12 mt-2 pt-2 border-top">
                         <span class="small fw-bold text-dark d-block mb-1"><i class="bx bx-image me-1 text-primary"></i>รูปถ่ายประจำตัวผู้สมัคร</span>
-                        <div class="d-flex align-items-center gap-3">
-                            <img id="quick_preview_avatar" src="<?= $imgSrc ?>" class="rounded-3 shadow-sm object-fit-cover" style="width: 60px; height: 75px; border: 2px solid #e2e8f0;" onerror="this.onerror=null;this.src='<?= $defaultAvatar ?>';">
+                        <div class="admin-avatar-layout">
+                            <img id="quick_preview_avatar" src="<?= $imgSrc ?>" class="rounded-3 shadow-sm object-fit-contain" style="width: 100%; max-width: 280px; height: 220px; border: 2px solid #e2e8f0; background:#f8fafc;" onerror="this.onerror=null;this.src='<?= $defaultAvatar ?>';">
                             <div class="flex-grow-1">
-                                <input type="file" class="form-control form-control-sm" name="recruit_img" id="quick_recruit_img" accept="image/*">
-                                <span class="text-muted" style="font-size: 0.72rem;">รองรับ JPG, PNG, WEBP (ขนาดไม่เกิน 5MB)</span>
+                                <label class="admin-document-drop admin-avatar-drop" data-image-only="true">
+                                    <i class="bx bx-cloud-upload fs-3 text-primary" aria-hidden="true"></i>
+                                    <span class="admin-document-prompt">ลากรูปมาวาง<br>หรือคลิกเพื่อเลือกรูป</span>
+                                    <small class="text-muted">JPG, PNG, WEBP · ไม่เกิน 5 MB</small>
+                                    <span class="admin-document-filename" aria-live="polite"></span>
+                                    <input type="file" name="recruit_img" id="quick_recruit_img" accept="image/*">
+                                </label>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Document Files -->
-                    <div class="col-sm-6 mt-2 pt-2 border-top">
-                        <label class="form-label small fw-semibold">ไฟล์ ปพ.1 (ด้านหน้า)</label>
-                        <input type="file" class="form-control form-control-sm" name="recruit_certificateEdu" accept=".pdf,image/*">
-                        <?php if (!empty($certEduUrl)): ?>
-                            <span class="text-success small" style="font-size: 0.72rem;"><i class="bx bx-check me-1"></i>มีไฟล์เดิมในระบบแล้ว</span>
-                        <?php endif; ?>
-                    </div>
-                    <div class="col-sm-6 mt-2 pt-2 border-top">
-                        <label class="form-label small fw-semibold">ไฟล์ ปพ.1 (ด้านหลัง)</label>
-                        <input type="file" class="form-control form-control-sm" name="recruit_certificateEduB" accept=".pdf,image/*">
-                        <?php if (!empty($certEduBUrl)): ?>
-                            <span class="text-success small" style="font-size: 0.72rem;"><i class="bx bx-check me-1"></i>มีไฟล์เดิมในระบบแล้ว</span>
-                        <?php endif; ?>
-                    </div>
-                    <div class="col-sm-6">
-                        <label class="form-label small fw-semibold">สำเนาบัตรประชาชน</label>
-                        <input type="file" class="form-control form-control-sm" name="recruit_copyidCard" accept=".pdf,image/*">
-                        <?php if (!empty($copyIdUrl)): ?>
-                            <span class="text-success small" style="font-size: 0.72rem;"><i class="bx bx-check me-1"></i>มีไฟล์เดิมในระบบแล้ว</span>
-                        <?php endif; ?>
-                    </div>
-                    <div class="col-sm-6">
-                        <label class="form-label small fw-semibold">สำเนาทะเบียนบ้าน</label>
-                        <input type="file" class="form-control form-control-sm" name="recruit_copyAddress" accept=".pdf,image/*">
-                    </div>
+                    <!-- Existing document previews and replacement uploads -->
+                    <?php foreach ($existingDocuments as $document): ?>
+                        <div class="col-12 mt-2 pt-2 border-top admin-document-item">
+                            <label class="form-label small fw-semibold d-block"><?= esc($document['label']) ?></label>
+                            <div class="admin-document-layout">
+                            <?php if (!empty($document['url'])): ?>
+                                <a href="<?= esc($document['url'], 'attr') ?>" target="_blank" rel="noopener" class="admin-document-existing">
+                                    <?php if (preg_match('/\.(jpg|jpeg|png|webp|gif)$/i', $document['filename'])): ?>
+                                        <img src="<?= esc($document['url'], 'attr') ?>" alt="<?= esc($document['label'], 'attr') ?>" class="img-thumbnail" style="max-height:140px;max-width:100%;object-fit:contain;">
+                                    <?php else: ?>
+                                        <span class="badge bg-label-danger"><i class="bx bxs-file-pdf me-1"></i>เปิดไฟล์เดิม</span>
+                                    <?php endif; ?>
+                                </a>
+                            <?php else: ?>
+                                <div class="small text-muted admin-document-empty">ยังไม่มีไฟล์เดิม</div>
+                            <?php endif; ?>
+                            <label class="admin-document-drop">
+                                <i class="bx bx-cloud-upload fs-3 text-primary" aria-hidden="true"></i>
+                                <span class="admin-document-prompt">ลากไฟล์มาวาง<br>หรือคลิกเพื่อเลือก</span>
+                                <small class="text-muted">JPG, PNG, PDF</small>
+                                <span class="admin-document-filename" aria-live="polite"></span>
+                                <input type="file" name="<?= esc($document['field'], 'attr') ?>" accept=".pdf,image/*">
+                            </label>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
                 </div>
             </div>
         </div>
@@ -366,3 +381,126 @@ $copyIdUrl = !empty($recruit['recruit_copyidCard']) ? get_recruit_file_url($recr
         </div>
     </div>
 </form>
+<style>
+.admin-document-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(150px, .85fr);
+    align-items: stretch;
+    gap: .8rem;
+}
+.admin-avatar-layout {
+    display:grid;
+    grid-template-columns:minmax(0,1.25fr) minmax(150px,.85fr);
+    align-items:center;
+    gap:.8rem;
+}
+.admin-document-existing {
+    display: grid;
+    place-items: center;
+    min-height: 180px;
+    max-height: 300px;
+    padding: .5rem;
+    margin: 0 !important;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+    border-radius: .75rem;
+    background: #f8fafc;
+}
+.admin-document-existing img { width: 100%; max-width: 520px; max-height: 280px; object-fit: contain; }
+.admin-document-empty {
+    display: grid;
+    place-items: center;
+    min-height: 96px;
+    border: 1px dashed #cbd5e1;
+    border-radius: .75rem;
+    text-align: center;
+}
+.admin-document-drop {
+    position: relative;
+    display: flex;
+    min-height: 112px;
+    padding: 1rem .75rem;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: .2rem;
+    border: 2px dashed #56ccf2;
+    border-radius: .75rem;
+    background: linear-gradient(145deg,#f4fbff,#fff8fa);
+    text-align: center;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    transition: background .16s ease,border-color .16s ease,transform .16s ease;
+}
+.admin-document-drop:hover,.admin-document-drop.is-over {
+    border-color: #ff6b8b;
+    background: #fff1f5;
+}
+.admin-document-drop.is-over { transform: scale(1.015); }
+.admin-document-drop input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+.admin-document-filename { font-size: .7rem; color:#334155; }
+.admin-avatar-drop { min-height: 150px; }
+#quickEditModalContent #quickEditForm {
+    display:flex;
+    flex-direction:column;
+    max-height:calc(100vh - 2rem);
+}
+#quickEditModalContent #quickEditForm > .modal-header,
+#quickEditModalContent #quickEditForm > .modal-footer { flex:0 0 auto; }
+#quickEditModalContent #quickEditForm > .modal-body {
+    flex:1 1 auto;
+    min-height:0;
+    max-height:calc(100vh - 190px);
+    overflow-y:auto !important;
+    overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;
+}
+@media(max-width:420px) {
+    .admin-document-layout,.admin-avatar-layout { grid-template-columns:minmax(0,1.1fr) minmax(125px,.9fr);gap:.45rem; }
+    .admin-document-existing { min-height:160px; }
+    .admin-document-drop { min-height:110px;padding:.7rem .5rem; }
+    .admin-avatar-layout img { height:160px !important; }
+}
+</style>
+<script>
+document.querySelectorAll('#quickEditForm .admin-document-drop').forEach(zone => {
+    const input = zone.querySelector('input[type="file"]');
+    const name = zone.querySelector('.admin-document-filename');
+    input.addEventListener('change', () => {
+        name.textContent = input.files.length ? input.files[0].name : '';
+    });
+    zone.addEventListener('dragover', event => {
+        event.preventDefault();
+        zone.classList.add('is-over');
+    });
+    zone.addEventListener('dragleave', event => {
+        if (!zone.contains(event.relatedTarget)) zone.classList.remove('is-over');
+    });
+    zone.addEventListener('drop', event => {
+        event.preventDefault();
+        zone.classList.remove('is-over');
+        const file = event.dataTransfer.files[0];
+        if (!file) return;
+        const validType = zone.dataset.imageOnly === 'true'
+            ? file.type.startsWith('image/')
+            : file.type.startsWith('image/') || file.type === 'application/pdf';
+        if (!validType || (zone.dataset.imageOnly === 'true' && file.size > 5 * 1024 * 1024)) {
+            Swal.fire({icon:'warning',text:zone.dataset.imageOnly === 'true'
+                ? 'เลือกรูป JPG, PNG หรือ WEBP ขนาดไม่เกิน 5 MB'
+                : 'เลือกได้เฉพาะไฟล์ภาพหรือ PDF'});
+            return;
+        }
+        const transfer = new DataTransfer();
+        transfer.items.add(file);
+        input.files = transfer.files;
+        input.dispatchEvent(new Event('change',{bubbles:true}));
+    });
+});
+</script>

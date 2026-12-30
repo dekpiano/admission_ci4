@@ -580,12 +580,13 @@ class AdminControlRecruit extends BaseController
             $file = $this->request->getFile($field);
             if ($file && $file->isValid() && !$file->hasMoved()) {
                 $subPath = 'admission/recruitstudent/m' . $regLevel . '/' . $folder;
-                $result = $remoteUpload->upload($file, $subPath);
+                $customName = $field === 'recruit_copyAddress' && (int) $regLevel === 4 ? student_certificate_filename($file) : null;
+                $result = $remoteUpload->upload($file, $subPath, $customName);
 
                 if ($result && $result['status'] === 'success') {
                     $data[$field] = $result['filename'];
                     // Delete old file if exists
-                    if (!empty($currentRecruit[$field])) {
+                    if (!empty($currentRecruit[$field]) && (!$customName || is_student_certificate($currentRecruit[$field]))) {
                         $remoteUpload->delete($currentRecruit[$field], $subPath);
                     }
                 }

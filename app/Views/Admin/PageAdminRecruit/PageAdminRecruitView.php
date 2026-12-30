@@ -714,7 +714,7 @@ $isSport = (
                             ['name' => 'ระเบียนแสดงผลการเรียน (ปพ.1 ด้านหน้า)', 'file' => $recruit['recruit_certificateEdu'], 'icon' => 'bx-file', 'folder' => 'certificate', 'color' => '#0284c7'],
                             ['name' => 'ระเบียนแสดงผลการเรียน (ปพ.1 ด้านหลัง)', 'file' => $recruit['recruit_certificateEduB'], 'icon' => 'bx-file-blank', 'folder' => 'certificateB', 'color' => '#0284c7'],
                             ['name' => 'สำเนาบัตรประจำตัวประชาชน', 'file' => $recruit['recruit_copyidCard'], 'icon' => 'bx-id-card', 'folder' => 'copyidCard', 'color' => '#e11d48'],
-                            ['name' => 'สำเนาทะเบียนบ้าน', 'file' => $recruit['recruit_copyAddress'], 'icon' => 'bx-home', 'folder' => 'copyAddress', 'color' => '#f59e0b'],
+                            ['name' => (int) $regLevel === 4 && (empty($recruit['recruit_copyAddress']) || is_student_certificate($recruit['recruit_copyAddress'])) ? 'ใบรับรองความเป็นนักเรียน' : 'สำเนาทะเบียนบ้าน', 'file' => $recruit['recruit_copyAddress'], 'icon' => 'bx-home', 'folder' => 'copyAddress', 'color' => '#f59e0b'],
                             ['name' => 'หลักฐานความสามารถพิเศษ (กีฬา/อื่นๆ)', 'file' => $recruit['recruit_certificateAbility'], 'icon' => 'bx-medal', 'folder' => 'certificateAbility', 'color' => '#8b5cf6'],
                         ];
                         ?>
