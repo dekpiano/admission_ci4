@@ -1113,17 +1113,6 @@
     }
 
 
-    .contact-btn-phone {
-        background: #f1f5f9;
-        color: #1e293b;
-        border: 1px solid #e2e8f0;
-    }
-    .contact-btn-phone:hover {
-        background: #e2e8f0;
-        color: #1e293b;
-        transform: translateY(-2px);
-    }
-
     .contact-detail-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1546,14 +1535,6 @@ if (!isset($openLevels)) {
             <!-- Contact -->
             <div class="contact-card">
                 <h5 class="fw-bold text-dark mb-3"><i class='bx bx-headphone text-primary me-2'></i> ช่องทางติดต่อสอบถาม</h5>
-
-                <a href="tel:056009667" class="contact-btn contact-btn-phone">
-                    <i class='bx bx-phone-call fs-4 text-primary'></i>
-                    <div>
-                        <div style="font-size: 0.95rem;">โทรศัพท์ฝ่ายรับสมัคร</div>
-                        <small class="text-muted"><?= esc($contact_info['phone'] ?? '056-009-667') ?></small>
-                    </div>
-                </a>
 
                 <div class="contact-detail-grid">
                     <section class="contact-detail-panel">
