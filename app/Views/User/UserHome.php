@@ -1112,15 +1112,6 @@
         transition: all 0.25s ease;
     }
 
-    .contact-btn-line {
-        background: #06c755;
-        color: white;
-    }
-    .contact-btn-line:hover {
-        background: #05b04b;
-        color: white;
-        transform: translateY(-2px);
-    }
 
     .contact-btn-phone {
         background: #f1f5f9;
@@ -1508,14 +1499,6 @@ if (!isset($openLevels)) {
             <!-- Contact -->
             <div class="contact-card">
                 <h5 class="fw-bold text-dark mb-3"><i class='bx bx-headphone text-primary me-2'></i> ช่องทางติดต่อสอบถาม</h5>
-
-                <a href="https://line.me/R/ti/p/<?= esc($contact_info['line_id'] ?? '@514kixba') ?>" target="_blank" class="contact-btn contact-btn-line">
-                    <i class='bx bxl-line fs-4'></i>
-                    <div>
-                        <div style="font-size: 0.95rem;">LINE Official Account</div>
-                        <small style="opacity: 0.9; font-weight: 400;"><?= esc($contact_info['line_id'] ?? '@514kixba') ?></small>
-                    </div>
-                </a>
 
                 <a href="tel:056009667" class="contact-btn contact-btn-phone">
                     <i class='bx bx-phone-call fs-4 text-primary'></i>
